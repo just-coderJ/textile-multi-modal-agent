@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 /**
  * 全局异常处理
  */
+
+
+//todo: 添加ModelTimeOutException、ModelRateLimitException、ContentFilteredException
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {

@@ -11,6 +11,8 @@ import lombok.extern.slf4j.Slf4j;
  * 直接反序列化会失败。这里统一做「提取 + 容错解析」，供报价/调研/合规/疵点等
  * 需要结构化输出的业务复用。</p>
  */
+
+//todo: 升级 AiJson 为 langChain4j 的 @JsonSchema
 @Slf4j
 public final class AiJson {
 
