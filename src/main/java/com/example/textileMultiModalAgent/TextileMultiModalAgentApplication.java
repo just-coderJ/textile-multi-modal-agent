@@ -7,9 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 @MapperScan("com.example.textileMultiModalAgent.mapper")
 public class TextileMultiModalAgentApplication {
-
     public static void main(String[] args) {
         SpringApplication.run(TextileMultiModalAgentApplication.class, args);
     }
-
 }
