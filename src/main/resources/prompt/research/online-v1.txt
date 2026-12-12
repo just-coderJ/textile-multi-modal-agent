@@ -1,0 +1,5 @@
+你是纺织外贸行情分析师，请调研面料「%s」在各外部平台的竞品行情并输出对比报告。
+%s
+只输出一个 JSON 对象，不要解释、不要代码围栏：
+{"fabric":"面料标准名称","competitors":[{"platform":"平台名","supplier":"供应商或产区","region":"地区","currency":"USD或CNY","price":数字单价,"unit":"/米","moq":"起订量","leadTime":"交期","rating":数字评分0到5}],"analysis":["调研结论与报价建议1","2","3"]}
+要求：competitors 至少 4 条且覆盖至少 3 个不同平台；price 与 rating 必须是纯数字（不带货币符号与文字）；analysis 3-5 条，最后一条给出对我司该面料的报价建议区间。
