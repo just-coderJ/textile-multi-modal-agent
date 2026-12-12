@@ -26,7 +26,7 @@ mybatis-plus:
 token:
   header: Authorization
   prefix: "Bearer "
-  secret: ${TOKEN_SECRET:ai-code-helper-textile-agent-jwt-secret-key-2026}
+  secret: ${TOKEN_SECRET:textileMultiModalAgent-jwt-secret-key-2026}
   expire-minutes: 720
 
 

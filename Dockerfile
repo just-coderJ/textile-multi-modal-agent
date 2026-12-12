@@ -19,7 +19,7 @@ FROM eclipse-temurin:21-jre
 WORKDIR /app
 
 # 从构建阶段拷贝打好的jar包
-COPY --from=builder /app/target/ai-code-helper-0.0.1-SNAPSHOT.jar app.jar
+COPY --from=builder /app/target/textileMultiModalAgent-0.0.1-SNAPSHOT.jar app.jar
 
 EXPOSE 8081
 ENTRYPOINT ["java", "-Dspring.profiles.active=prod", "-jar", "app.jar"]

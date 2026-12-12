@@ -2,7 +2,7 @@
 
 面向 **B2B 牛仔面料外贸**场景的多智能体运营工作台后端，基于 **Spring Boot 3 + LangChain4j + 通义千问（DashScope）** 构建。围绕综合问答、智能报价、竞品调研、合同合规校验、面料疵点识别、后台管理六大业务能力，结合 RAG 检索、MCP 联网工具、多模态视觉与语音识别，为外贸业务员提供从询盘到报价、单证、质检的一站式 AI 辅助。
 
-> 前端仓库：[`ai-code-helper-ui`](../ai-code-helper-ui)（Vue 3 + Vite）。
+> 前端仓库：[`textile-multi-modal-agent-ui`](../textile-multi-modal-agent-ui)（Vue 3 + Vite）。
 
 ---
 
@@ -75,7 +75,7 @@ LangChain4j AiServices / DashScope SDK  ── 记忆 · 护栏 · RAG · 工具
 ## 📁 目录结构
 
 ```
-ai-code-helper/
+textile-multi-modal-agent/
 ├── src/main/java/com/example/aicodehelper/
 │   ├── ai/
 │   │   ├── agent/          # 业务 Agent：BizAgent 基类 + Qa/Quotation/Competitor/Compliance/Fabric
@@ -161,7 +161,7 @@ mysql -u root -p cw-ai < db/model_management.sql
 mvn -s settings.xml spring-boot:run
 # 或打包运行
 mvn -s settings.xml clean package -DskipTests
-java -jar target/ai-code-helper-0.0.1-SNAPSHOT.jar
+java -jar target/textile-multi-modal-agent-0.0.1-SNAPSHOT.jar
 ```
 
 服务启动后：
@@ -170,10 +170,10 @@ java -jar target/ai-code-helper-0.0.1-SNAPSHOT.jar
 
 ### 4. 启动前端
 
-前端为独立仓库 [`ai-code-helper-ui`](../ai-code-helper-ui)：
+前端为独立仓库 [`textile-multi-modal-agent-ui`](../textile-multi-modal-agent-ui)：
 
 ```bash
-cd ../ai-code-helper-ui
+cd ../textile-multi-modal-agent-ui
 npm install
 npm run dev        # 开发（Vite 已代理 /api → http://localhost:8881）
 npm run build      # 生产构建
