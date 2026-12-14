@@ -17,7 +17,7 @@ import java.util.List;
  */
 
 @Tag(name = "MultimodalClient", description = "自定义封装高阶api")
-public interface MultimodalClient {
+public interface MultimodalService {
 
     /**
      * 多模态流式问答：图片 + 文档 + 文字 → 逐增量文本输出。

@@ -7,7 +7,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import reactor.core.publisher.Flux;
 
 @Tag(name = "QaChatClient", description = "langChain AI Services")
-public interface ChatClient {
+public interface ChatService {
 
 /**
  * 这是一个AI对话接口，用于与用户进行交互式对话

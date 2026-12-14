@@ -38,7 +38,7 @@ import java.util.concurrent.atomic.AtomicReference;
  */
 @Service
 @Slf4j
-public class DashScopeMultimodalClient implements MultimodalClient {
+public class DashScopeMultimodalService implements MultimodalService {
 
     /** 仅发图片无文字时的默认引导语 */
     private static final String DEFAULT_IMAGE_PROMPT =
