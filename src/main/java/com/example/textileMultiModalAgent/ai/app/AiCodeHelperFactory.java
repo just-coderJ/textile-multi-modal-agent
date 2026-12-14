@@ -2,7 +2,6 @@ package com.example.textileMultiModalAgent.ai.app;
 
 import com.example.textileMultiModalAgent.ai.mcp.McpConfig;
 //import com.example.textileMultiModalAgent.ai.model.TextOnlyStreamingChatModel;
-import com.example.textileMultiModalAgent.ai.tools.MathTools;
 import dev.langchain4j.guardrail.InputGuardrail;
 import dev.langchain4j.mcp.McpToolProvider;
 import dev.langchain4j.memory.ChatMemory;
@@ -53,7 +52,7 @@ public class AiCodeHelperFactory
                 .chatMemory(chatMemory) // 会话记忆
                 .chatMemoryProvider(memoryId -> MessageWindowChatMemory.withMaxMessages(10)) // 每个会话独立存储
                 .contentRetriever(contentRetriever) // Rag检索生成
-                .tools(new MathTools()) // 工具调用
+//                .tools(new MathTools()) // 工具调用
                 .inputGuardrails(inputGuardrail);
         McpToolProvider mcpToolProvider = mcpToolProviderProvider.getIfAvailable();
         if (mcpToolProvider != null) {

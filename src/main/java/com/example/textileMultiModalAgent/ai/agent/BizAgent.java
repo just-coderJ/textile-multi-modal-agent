@@ -14,8 +14,6 @@ import lombok.extern.slf4j.Slf4j;
  *   <li>Agent 层持有 prompt 常量、模型 I/O 与输出 JSON 解析，是无状态 {@code @Component} 单例（线程安全），
  *       不碰 DB / Servlet / MultipartFile；</li>
  *   <li>Service 层负责应用编排：输入解析、落库、normalize、降级兜底、summary 重算与响应信封；</li>
- *   <li>与 {@link BaseAgent} 的分工：BaseAgent 是有状态 step 状态机（非线程安全），留给未来多步推理场景；
- *       当前五业务均为单轮/双轮调用，继承本基类即可。</li>
  * </ul>
  */
 @Slf4j

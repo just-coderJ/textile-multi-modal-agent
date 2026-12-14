@@ -13,7 +13,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @Component
 public class PromptLoader {
 
-    private static final String BASE = "prompts/";
+    private static final String BASE = "prompt/";
 
     /* 模板key集合*/
     private static final String QUOTATION_EMAIL = "quotation/email-v2";
@@ -29,7 +29,7 @@ public class PromptLoader {
             FABRIC_DETECT, RESEARCH_ONLINE
     };
 
-    private static Map<String, String> templates = new ConcurrentHashMap<>();
+    private static final Map<String, String> templates = new ConcurrentHashMap<>();
 
     /* 启动时预加载并校验： 模板缺失立刻失败 */
     @PostConstruct
