@@ -1,8 +1,8 @@
 package com.example.textileMultiModalAgent.ai.model;
 
-import com.example.textileMultiModalAgent.service.admin.ActiveModelService;
-import com.example.textileMultiModalAgent.service.admin.ActiveModelService.ModelRuntime;
-import com.example.textileMultiModalAgent.service.admin.CallStatisticsService;
+import com.example.textileMultiModalAgent.service.repository.admin.ActiveModelService;
+import com.example.textileMultiModalAgent.service.repository.admin.ActiveModelService.ModelRuntime;
+import com.example.textileMultiModalAgent.service.repository.admin.CallStatisticsService;
 import dev.langchain4j.community.model.dashscope.QwenEmbeddingModel;
 import dev.langchain4j.data.embedding.Embedding;
 import dev.langchain4j.data.segment.TextSegment;

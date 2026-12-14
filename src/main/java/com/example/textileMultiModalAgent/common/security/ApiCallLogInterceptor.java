@@ -1,6 +1,6 @@
 package com.example.textileMultiModalAgent.common.security;
 
-import com.example.textileMultiModalAgent.service.admin.CallStatisticsService;
+import com.example.textileMultiModalAgent.service.repository.admin.CallStatisticsService;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

@@ -2,6 +2,9 @@ package com.example.textileMultiModalAgent.ai.agent;
 
 import java.util.Locale;
 import java.util.Map;
+
+import com.example.textileMultiModalAgent.ai.prompt.PromptLoader;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
@@ -15,6 +18,9 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @Component
 public class QuotationAgent extends BizAgent {
+
+    @Resource
+    private PromptLoader promptLoader;
 
     /**
      * 生成报价邮件 Markdown；模型失败或返回空时返回 null（降级决策在 Service 层）。
@@ -47,22 +53,8 @@ public class QuotationAgent extends BizAgent {
             default -> "输出中英双语邮件：中文在前、英文在后，中间用一行 --- 分隔";
         };
         String customerName = customer == null || customer.isBlank() ? "" : customer.trim();
-        return """
-                你是纺织外贸公司的资深业务员，请根据下面的报价数据撰写一封报价邮件，直接输出 Markdown 正文，不要任何解释或代码块。
-                语言要求：%s。
-                硬约束：邮件中的一切数字（单价、总金额、数量、折扣率、交货期、MOQ）必须与数据逐字一致，禁止重新计算、禁止修改、禁止编造任何金额与日期。
-                邮件结构：主题行；称呼（客户称呼为空时用「尊敬的客户」/「Dear Customer」）；开场致谢；报价明细 Markdown 表格（品名/规格/克重门幅/数量/单价含贸易术语/总金额/交货期/付款方式：30%% 预付款，发货前付清尾款）；如折扣率大于 0 需注明数量折扣，如低于 MOQ 需提示成交价可能上浮 5%%-8%%；报价有效期 15 天；结尾祝颂语与落款「纺织外贸销售部」/「Textile Export Sales Department」。
-                报价数据：
-                - 客户称呼：%s
-                - 布号：%s
-                - 品名：%s（%s）
-                - 规格：%s；克重/门幅：%s / %s
-                - 数量：%s 米
-                - 贸易术语：%s；结算币种符号：%s
-                - 单价：%s/米；总金额：%s
-                - 利润率：%s%%；数量折扣：%s%%
-                - 交货期：%s 天；MOQ：%s 米；是否低于MOQ：%s
-                """.formatted(langRule, customerName,
+        return promptLoader.render(PromptLoader.QUOTATION_EMAIL,
+                langRule, customerName,
                 str(fabric, "code"), str(fabric, "name"), str(fabric, "nameEn"),
                 str(fabric, "spec"), str(fabric, "weight"), str(fabric, "width"),
                 intText(quote, "quantity"), str(quote, "tradeTerm"), str(quote, "symbol"),

@@ -1,6 +1,6 @@
 package com.example.textileMultiModalAgent.ai.model;
 
-import com.example.textileMultiModalAgent.service.admin.ActiveModelService;
+import com.example.textileMultiModalAgent.service.repository.admin.ActiveModelService;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.listener.ChatModelListener;
 import jakarta.annotation.Resource;

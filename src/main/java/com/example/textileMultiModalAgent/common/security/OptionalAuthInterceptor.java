@@ -2,7 +2,7 @@ package com.example.textileMultiModalAgent.common.security;
 
 import com.example.textileMultiModalAgent.common.core.LoginUser;
 import com.example.textileMultiModalAgent.common.utils.SecurityUtils;
-import com.example.textileMultiModalAgent.service.admin.SysLoginService;
+import com.example.textileMultiModalAgent.service.repository.admin.SysLoginService;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

@@ -4,7 +4,7 @@ import com.example.textileMultiModalAgent.common.constant.Constants;
 import com.example.textileMultiModalAgent.common.core.Result;
 import com.example.textileMultiModalAgent.common.core.LoginUser;
 import com.example.textileMultiModalAgent.common.utils.SecurityUtils;
-import com.example.textileMultiModalAgent.service.admin.SysLoginService;
+import com.example.textileMultiModalAgent.service.repository.admin.SysLoginService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;

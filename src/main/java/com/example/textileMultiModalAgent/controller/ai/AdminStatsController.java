@@ -10,7 +10,7 @@ import com.example.textileMultiModalAgent.mapper.SysUserMapper;
 import com.example.textileMultiModalAgent.service.admin.AiBusinessLogService;
 import com.example.textileMultiModalAgent.service.ai.AiChatMessageService;
 import com.example.textileMultiModalAgent.service.ai.AiChatSessionService;
-import com.example.textileMultiModalAgent.service.admin.CallStatisticsService;
+import com.example.textileMultiModalAgent.service.repository.admin.CallStatisticsService;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.minio.ListObjectsArgs;
 import io.minio.MinioClient;

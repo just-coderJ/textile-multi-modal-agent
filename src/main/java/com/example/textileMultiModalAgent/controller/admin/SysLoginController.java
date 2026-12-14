@@ -5,7 +5,7 @@ import com.example.textileMultiModalAgent.common.core.LoginUser;
 import com.example.textileMultiModalAgent.common.utils.SecurityUtils;
 import com.example.textileMultiModalAgent.domain.dto.LoginBody;
 import com.example.textileMultiModalAgent.domain.vo.RouterVo;
-import com.example.textileMultiModalAgent.service.admin.SysLoginService;
+import com.example.textileMultiModalAgent.service.repository.admin.SysLoginService;
 import com.example.textileMultiModalAgent.service.admin.SysMenuService;
 import jakarta.annotation.Resource;
 import java.util.List;

@@ -16,12 +16,12 @@ public class PromptLoader {
     private static final String BASE = "prompt/";
 
     /* 模板key集合*/
-    private static final String QUOTATION_EMAIL = "quotation/email-v2";
-    private static final String COMPLIANCE_GENERATOR = "compliance/generator-v1";
-    private static final String COMPLIANCE_REFLECTION  = "compliance/reflection-v1";
-    private static final String FABRIC_GATE = "fabric/gate-v1";
-    private static final String FABRIC_DETECT  = "fabric/detect-v1";
-    private static final String RESEARCH_ONLINE = "research/online-v1";
+    public static final String QUOTATION_EMAIL = "quotation/email-v2";
+    public static final String COMPLIANCE_GENERATOR = "compliance/generator-v1";
+    public static final String COMPLIANCE_REFLECTION  = "compliance/reflection-v1";
+    public static final String FABRIC_GATE = "fabric/gate-v1";
+    public static final String FABRIC_DETECT  = "fabric/detect-v1";
+    public static final String RESEARCH_ONLINE = "research/online-v1";
 
     public static final String[] ALL = {
             QUOTATION_EMAIL, COMPLIANCE_GENERATOR,
@@ -30,6 +30,7 @@ public class PromptLoader {
     };
 
     private static final Map<String, String> templates = new ConcurrentHashMap<>();
+
 
     /* 启动时预加载并校验： 模板缺失立刻失败 */
     @PostConstruct
@@ -51,4 +52,5 @@ public class PromptLoader {
         }
         return args.length == 0 ? tpl : tpl.formatted(args);
     }
+
 }

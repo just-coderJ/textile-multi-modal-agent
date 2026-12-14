@@ -1,7 +1,7 @@
 package com.example.textileMultiModalAgent.ai.model;
 
-import com.example.textileMultiModalAgent.service.admin.ActiveModelService;
-import com.example.textileMultiModalAgent.service.admin.CallStatisticsService;
+import com.example.textileMultiModalAgent.service.repository.admin.ActiveModelService;
+import com.example.textileMultiModalAgent.service.repository.admin.CallStatisticsService;
 import dev.langchain4j.model.chat.StreamingChatModel;
 import dev.langchain4j.model.chat.listener.ChatModelListener;
 import dev.langchain4j.model.embedding.EmbeddingModel;

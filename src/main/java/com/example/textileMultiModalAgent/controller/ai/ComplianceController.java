@@ -1,8 +1,8 @@
 package com.example.textileMultiModalAgent.controller.ai;
 
 import com.example.textileMultiModalAgent.common.core.Result;
-import com.example.textileMultiModalAgent.service.ai.ComplianceService;
-import com.example.textileMultiModalAgent.service.ai.DocumentParseService;
+import com.example.textileMultiModalAgent.service.repository.ai.ComplianceService;
+import com.example.textileMultiModalAgent.service.repository.ai.DocumentParseService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;

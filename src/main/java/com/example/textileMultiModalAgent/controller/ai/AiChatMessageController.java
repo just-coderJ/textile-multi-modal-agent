@@ -3,7 +3,7 @@ package com.example.textileMultiModalAgent.controller.ai;
 import com.example.textileMultiModalAgent.domain.AiChatMessage;
 import com.example.textileMultiModalAgent.domain.vo.ChatMessageVo;
 import com.example.textileMultiModalAgent.service.ai.AiChatMessageService;
-import com.example.textileMultiModalAgent.service.ai.ChatHistoryService;
+import com.example.textileMultiModalAgent.service.repository.ai.ChatHistoryService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;

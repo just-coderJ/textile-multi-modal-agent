@@ -1,6 +1,8 @@
 package com.example.textileMultiModalAgent.ai.agent;
 
+import com.example.textileMultiModalAgent.ai.prompt.PromptLoader;
 import com.fasterxml.jackson.databind.JsonNode;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
@@ -13,6 +15,9 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @Component
 public class ComplianceAgent extends BizAgent {
+
+    @Resource
+    private PromptLoader promptLoader;
 
     /** 送入模型的条款文本上限（控制 token 成本） */
     private static final int MAX_PROMPT_CHARS = 12000;
@@ -48,30 +53,11 @@ public class ComplianceAgent extends BizAgent {
     /* ---------------- Prompt ---------------- */
 
     private String generatorPrompt(String content) {
-        return """
-                你是纺织外贸行业的合同合规审查专家，请逐条审查下面的合同条款，输出合规审查报告。
-                审查维度固定为 10 个必备条款项（id 不可更改）：composition 成分标注 / incoterms 贸易术语 / inspection 检验标准 / payment 支付 / delivery 交期与延迟责任 / force-majeure 不可抗力 / dispute 争议解决 / ip-confidential 知识产权与保密 / packing 包装与唛头 / quantity-tolerance 数量溢短装。
-                每项给出 passed（条款是否实质覆盖该维度，仅看原文依据，不得臆断）与 detail（一句审查意见；未覆盖时说明风险与修订建议）。
-                risks 为高风险表述（如无限责任、对方单方面变更授权、违约金≥10%、发货前 100% 全款预付等），每项 {id,name,advice,hits}，hits 为原文摘录（最多 3 条）；没有则空数组。
-                只输出一个 JSON 对象，不要解释、不要代码围栏：
-                {"items":[{"id","name","level","passed":布尔,"detail"}],"risks":[{"id","name","advice","hits":[]}]}
-                合同条款：
-                <<<
-                %s
-                >>>
-                """.formatted(abbreviate(content));
+        return promptLoader.render(PromptLoader.COMPLIANCE_GENERATOR, abbreviate(content));
     }
 
     private String reflectionPrompt(String content, String draft) {
-        return """
-                下面是合同条款原文与一份合规审查初稿。请对照原文复核初稿：passed 判定是否有原文依据、是否漏检高风险表述、detail 是否脱离原文，并输出修订后的完整 JSON（结构不变：{items,risks}，只输出 JSON）。
-                [初稿]
-                %s
-                [原文]
-                <<<
-                %s
-                >>>
-                """.formatted(draft, abbreviate(content));
+        return promptLoader.render(PromptLoader.COMPLIANCE_REFLECTION, draft, abbreviate(content));
     }
 
     private String abbreviate(String content) {

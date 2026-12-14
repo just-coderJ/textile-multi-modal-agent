@@ -6,7 +6,7 @@ import com.example.textileMultiModalAgent.common.core.AiJson;
 import com.example.textileMultiModalAgent.common.core.Result;
 import com.example.textileMultiModalAgent.domain.AiBusinessLog;
 import com.example.textileMultiModalAgent.domain.AiModel;
-import com.example.textileMultiModalAgent.service.admin.CallStatisticsService;
+import com.example.textileMultiModalAgent.service.repository.admin.CallStatisticsService;
 import com.example.textileMultiModalAgent.service.admin.AiBusinessLogService;
 import com.example.textileMultiModalAgent.service.admin.AiModelService;
 import com.fasterxml.jackson.databind.JsonNode;

@@ -5,3 +5,6 @@ risks 为高风险表述（如无限责任、对方单方面变更授权、违�
 只输出一个 JSON 对象，不要解释、不要代码围栏：
 {"items":[{"id","name","level","passed":布尔,"detail"}],"risks":[{"id","name","advice","hits":[]}]}
 合同条款：
+<<<
+%s
+>>>
