@@ -1,4 +1,4 @@
-package com.example.textileMultiModalAgent.ai.service;
+package com.example.textileMultiModalAgent.ai.client;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.multipart.MultipartFile;
@@ -17,7 +17,7 @@ import java.util.List;
  */
 
 @Tag(name = "MultimodalClient", description = "自定义封装高阶api")
-public interface MultimodalService {
+public interface MultimodalClient {
 
     /**
      * 多模态流式问答：图片 + 文档 + 文字 → 逐增量文本输出。

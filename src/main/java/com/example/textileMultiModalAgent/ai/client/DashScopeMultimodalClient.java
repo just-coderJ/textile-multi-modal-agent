@@ -1,4 +1,4 @@
-package com.example.textileMultiModalAgent.ai.service;
+package com.example.textileMultiModalAgent.ai.client;
 
 import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversation;
 import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationOutput;
@@ -36,9 +36,11 @@ import java.util.concurrent.atomic.AtomicReference;
  * <p>本类只做模型 I/O；落库、护栏、SSE 封帧等编排逻辑在控制器/应用层，
  * 便于未来以新 impl 接入其他模型（策略切换见接口注释）。</p>
  */
+
+// todo: 自定义Client需要确认是否配置rag或者skills等
 @Service
 @Slf4j
-public class DashScopeMultimodalService implements MultimodalService {
+public class DashScopeMultimodalClient implements MultimodalClient {
 
     /** 仅发图片无文字时的默认引导语 */
     private static final String DEFAULT_IMAGE_PROMPT =
@@ -118,7 +120,7 @@ public class DashScopeMultimodalService implements MultimodalService {
         prompt = prompt == null || prompt.isBlank()
                 ? (images.isEmpty() ? "请结合我上传的文档进行分析并给出解释。" : DEFAULT_IMAGE_PROMPT)
                 : prompt;
-        if (textFiles.length() > 0) {
+        if (!textFiles.isEmpty()) {
             prompt = prompt + textFiles;
         }
         Map<String, Object> textContent = new HashMap<>();
