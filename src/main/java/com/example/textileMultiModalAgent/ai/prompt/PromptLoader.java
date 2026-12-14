@@ -1,8 +1,8 @@
 package com.example.textileMultiModalAgent.ai.prompt;
 
 
-import cn.hutool.core.io.resource.ClassPathResource;
 import jakarta.annotation.PostConstruct;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
