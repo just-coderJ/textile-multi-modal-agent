@@ -2,12 +2,12 @@ package com.example.textileMultiModalAgent.ai.guardrail;
 
 import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.guardrail.*;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
 import java.util.List;
 
-@Configuration
+@Component
 public class ProfanityGuardrail implements InputGuardrail {
 
     private static final List<String> PROFANITY_WORDS = Arrays.asList(
