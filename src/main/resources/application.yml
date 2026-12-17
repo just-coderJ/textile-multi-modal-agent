@@ -3,7 +3,7 @@ spring:
   application:
     name: textile-multi-modal-agent
   profiles:
-    active: prod
+    active: local
   # 综合问答支持图片/文档上传：放宽 multipart 限制（默认 1MB 会拒绝图片）
   servlet:
     multipart:
