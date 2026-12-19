@@ -37,7 +37,7 @@ public class RagConfig {
                 .embeddingStore(embeddingStore)
                 .embeddingModel(embeddingModel)
                 .maxResults(5) // 最多5条结果
-                .minScore(0.75) // 过滤掉分数小于0.75的结果
+                .minScore(0.5) // 过滤掉分数小于0.75的结果
                 .build();
     }
 }

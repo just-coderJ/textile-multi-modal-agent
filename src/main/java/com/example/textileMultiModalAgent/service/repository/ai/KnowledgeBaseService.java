@@ -187,16 +187,28 @@ public class KnowledgeBaseService {
                 return;
             }
             log.info("知识库启动重建向量，待处理文档数={}", docs.size());
+            int success = 0;
+            int failed = 0;
             for (RagDocument doc : docs) {
                 try {
                     vectorize(doc);
+                    if (Integer.valueOf(1).equals(doc.getStatus())) {
+                        success++;
+                    } else {
+                        failed++;
+                    }
                 } catch (Exception e) {
+                    failed++;
                     log.warn("启动重建向量失败，docId={}, name={}", doc.getId(), doc.getDoc_name(), e);
                 }
             }
+            log.info("知识库启动重建完成：总数={}，成功={}，失败={}", docs.size(), success, failed);
+            if (failed > 0) {
+                log.error("知识库有 {} 篇文档向量化失败，问答将检索不到这些文档内容；请根据上面的异常堆栈修复后执行 reindex", failed);
+            }
         } catch (Exception e) {
-            // 建表前/表缺失时不阻断应用启动
-            log.warn("知识库启动初始化跳过：{}", e.getMessage());
+            // 建表前/表缺失时不阻断应用启动，但必须留下完整堆栈便于排查
+            log.warn("知识库启动初始化跳过（表缺失/依赖不可用时不阻断启动）", e);
         }
     }
 
@@ -223,7 +235,8 @@ public class KnowledgeBaseService {
             doc.setChunk_ids(AiJson.mapper().writeValueAsString(ids));
             doc.setStatus(1);
         } catch (Exception e) {
-            log.warn("知识库文档向量化失败，docId={}, name={}: {}", doc.getId(), doc.getDoc_name(), e.getMessage());
+            // 打印完整堆栈：只打 e.getMessage() 会丢掉根因（如空指针发生在哪一行）
+            log.warn("知识库文档向量化失败，docId={}, name={}", doc.getId(), doc.getDoc_name(), e);
             doc.setChunk_ids(null);
             doc.setStatus(2);
         }
