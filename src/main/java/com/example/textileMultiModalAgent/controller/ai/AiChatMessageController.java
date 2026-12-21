@@ -38,7 +38,7 @@ public class AiChatMessageController {
     @Operation(summary = "根据 ID 获取消息")
     @Parameter(name = "id", description = "消息的唯一标识", required = true)
     @GetMapping("/{id}")
-    public AiChatMessage getMessageById(@PathVariable Long id) {
+    public AiChatMessage getMessageById(@PathVariable("id") Long id) {
         return aiChatMessageService.getById(id);
     }
 
@@ -58,7 +58,7 @@ public class AiChatMessageController {
     @Operation(summary = "更新消息内容")
     @PutMapping("/{id}")
     public AiChatMessage updateMessage(
-            @PathVariable Long id,
+            @PathVariable("id") Long id,
             @RequestBody AiChatMessage updatedMessage) {
         updatedMessage.setId(id);
         aiChatMessageService.updateById(updatedMessage);
@@ -70,7 +70,7 @@ public class AiChatMessageController {
      */
     @Operation(summary = "删除消息")
     @DeleteMapping("/{id}")
-    public boolean deleteMessage(@PathVariable Long id) {
+    public boolean deleteMessage(@PathVariable("id") Long id) {
         return aiChatMessageService.removeById(id);
     }
 
@@ -79,7 +79,7 @@ public class AiChatMessageController {
      */
     @Operation(summary = "根据会话 ID 获取历史消息（带附件）")
     @GetMapping("/history/{sessionId}")
-    public List<ChatMessageVo> getHistory(@PathVariable Long sessionId) {
+    public List<ChatMessageVo> getHistory(@PathVariable("sessionId") Long sessionId) {
         return chatHistoryService.history(sessionId);
     }
 
@@ -88,7 +88,7 @@ public class AiChatMessageController {
      */
     @Operation(summary = "根据会话 ID 获取消息列表")
     @GetMapping("/session/{chatSessionId}")
-    public List<AiChatMessage> getMessagesBySessionId(@PathVariable Long chatSessionId) {
+    public List<AiChatMessage> getMessagesBySessionId(@PathVariable("chatSessionId") Long chatSessionId) {
         return aiChatMessageService.lambdaQuery()
                 .eq(AiChatMessage::getSession_id, chatSessionId)
                 .orderByAsc(AiChatMessage::getId)

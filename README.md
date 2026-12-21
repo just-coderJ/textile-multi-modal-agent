@@ -31,9 +31,9 @@
 | 分类 | 技术 | 版本 |
 | --- | --- | --- |
 | 语言 / 框架 | Java + Spring Boot | 21 / 3.5.3 |
-| AI 编排 | LangChain4j（core） | 1.1.0 |
-| 模型接入 | langchain4j-community-dashscope-spring-boot-starter | 1.1.0-beta7 |
-| 流式 / 工具 | langchain4j-reactor 1.1.0-beta7、langchain4j-mcp 1.0.0-beta5 | — |
+| AI 编排 | LangChain4j（core） | 1.7.1 |
+| 模型接入 | langchain4j-community-dashscope-spring-boot-starter | 1.7.1-beta14 |
+| 流式 / 工具 | langchain4j-reactor、langchain4j-mcp | — |
 | 持久层 | MyBatis-Plus（spring-boot3-starter）+ MySQL | 3.5.17 |
 | 对象存储 | MinIO | 8.5.7 |
 | 鉴权 | JWT（jjwt）+ BCrypt（spring-security-crypto） | 0.12.6 |
@@ -42,7 +42,7 @@
 | 工具库 | Hutool、Lombok、jsoup | — |
 | 前端 | Vue 3 + Vue Router + Vite + axios + marked | 独立仓库 |
 
-**大模型**：通义千问系列——文本 `qwen-max`、多模态 `qwen3-omni-flash`（PDF 理解自动切 `qwen3.8-flash`）、向量 `text-embedding` 系列、语音 `paraformer-realtime-v2`。
+**大模型**：通义千问系列——文本 `qwen-max`、多模态 `qwen3-omni-flash`（PDF 理解自动切 `qwen3.8-flash`）、向量 `qwen3.7-text-embedding`（1024 维）、语音 `paraformer-realtime-v2`。
 
 ---
 
