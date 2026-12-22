@@ -1,5 +1,6 @@
 package com.example.textileMultiModalAgent.ai.guardrail;
 
+import com.github.houbb.sensitive.word.bs.SensitiveWordBs;
 import com.github.houbb.sensitive.word.core.SensitiveWord;
 import com.github.houbb.sensitive.word.core.SensitiveWordHelper;
 import com.github.houbb.sensitive.word.exception.SensitiveWordException;
@@ -15,6 +16,9 @@ import java.util.Set;
 @Component
 public class ProfanityGuardrail implements InputGuardrail {
 
+    @Resource
+    private SensitiveWordBs sensitiveWordBs;
+
 
     @Override
     public InputGuardrailResult validate(UserMessage userMessage) {
@@ -26,8 +30,8 @@ public class ProfanityGuardrail implements InputGuardrail {
             }
 
             // SensitiveWordHelper 敏感词检验: 静态方法直接调用
-            if(SensitiveWordHelper.contains(text)) {
-                String hit = SensitiveWordHelper.findFirst(text);
+            if(sensitiveWordBs.contains(text)) {
+                String hit = sensitiveWordBs.findFirst(text);
                 return this.failure("检测到不文明用语" + hit);
             }
 

@@ -22,6 +22,6 @@ public class SpringSensitiveWordConfig {
         SensitiveWordBs sensitiveWordBs = SensitiveWordBs.newInstance();
         sensitiveWordBs.wordAllow(WordAllows.chains(WordAllows.defaults(), myWordAllow))
                 .wordDeny(myWordDeny);
-        return SensitiveWordBs.newInstance();
+        return sensitiveWordBs;
     }
 }
