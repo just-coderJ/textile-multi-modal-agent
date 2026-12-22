@@ -25,7 +25,7 @@ public class ProfanityGuardrail implements InputGuardrail {
                 return this.success();
             }
 
-            // 敏感词检验: 静态方法直接调用
+            // SensitiveWordHelper 敏感词检验: 静态方法直接调用
             if(SensitiveWordHelper.contains(text)) {
                 String hit = SensitiveWordHelper.findFirst(text);
                 return this.failure("检测到不文明用语" + hit);
