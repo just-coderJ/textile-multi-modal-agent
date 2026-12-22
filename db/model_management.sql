@@ -70,10 +70,10 @@ WHERE NOT EXISTS (SELECT 1 FROM ai_model WHERE platform_code = 'bailian' AND mod
 INSERT INTO ai_model
 (platform_code, platform_name, model_name, model_code, model_type, base_url, api_key,
  temperature, max_tokens, quota_total, usage_unit, expire_time, is_current, status, remark)
-SELECT 'bailian', '阿里云百炼', 'Qwen Omni Flash', 'qwen3-omni-flash', 'multimodal',
+SELECT 'bailian', '阿里云百炼', 'Qwen3.8 Omni Flash Realtime', 'qwen3.8-omni-flash-realtime', 'multimodal',
        'https://dashscope.aliyuncs.com', '', 0.70, 4096, 800000, 'tokens',
        date_add(sysdate(), interval 30 day), 1, 1, '综合问答图片与面料识别'
-WHERE NOT EXISTS (SELECT 1 FROM ai_model WHERE platform_code = 'bailian' AND model_code = 'qwen3-omni-flash' AND model_type = 'multimodal');
+WHERE NOT EXISTS (SELECT 1 FROM ai_model WHERE platform_code = 'bailian' AND model_code = 'qwen3.8-omni-flash-realtime' AND model_type = 'multimodal');
 
 INSERT INTO ai_model
 (platform_code, platform_name, model_name, model_code, model_type, base_url, api_key,
@@ -83,13 +83,20 @@ SELECT 'bailian', '阿里云百炼', 'Qwen3.8 Flash', 'qwen3.8-flash', 'pdf',
        date_add(sysdate(), interval 30 day), 1, 1, 'PDF 文档理解'
 WHERE NOT EXISTS (SELECT 1 FROM ai_model WHERE platform_code = 'bailian' AND model_code = 'qwen3.8-flash' AND model_type = 'pdf');
 
+-- 旧异步 embedding 模型（text-embedding-async-v1 只接受文件 URL，无法向量化文本切片）停止使用，
+-- 避免与新同步模型同时 is_current=1 时被 findCurrent 选中导致 input.url 报错
+UPDATE ai_model
+SET is_current = 0, status = 0
+WHERE platform_code = 'bailian' AND model_type = 'embedding'
+  AND model_code = 'text-embedding-async-v1';
+
 INSERT INTO ai_model
 (platform_code, platform_name, model_name, model_code, model_type, base_url, api_key,
  temperature, max_tokens, quota_total, usage_unit, expire_time, is_current, status, remark)
-SELECT 'bailian', '阿里云百炼', 'Text Embedding Async', 'text-embedding-async-v1', 'embedding',
+SELECT 'bailian', '阿里云百炼', 'Qwen3.7 Text Embedding', 'qwen3.7-text-embedding', 'embedding',
        'https://dashscope.aliyuncs.com', '', 0.70, 2048, 2000000, 'tokens',
        date_add(sysdate(), interval 30 day), 1, 1, '知识库向量化'
-WHERE NOT EXISTS (SELECT 1 FROM ai_model WHERE platform_code = 'bailian' AND model_code = 'text-embedding-async-v1' AND model_type = 'embedding');
+WHERE NOT EXISTS (SELECT 1 FROM ai_model WHERE platform_code = 'bailian' AND model_code = 'qwen3.7-text-embedding' AND model_type = 'embedding');
 
 INSERT INTO ai_model
 (platform_code, platform_name, model_name, model_code, model_type, base_url, api_key,
