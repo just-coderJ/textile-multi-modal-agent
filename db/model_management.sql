@@ -29,11 +29,11 @@ CREATE TABLE IF NOT EXISTS ai_model (
 -- 老表补列：仅当列不存在时执行 ALTER
 DROP PROCEDURE IF EXISTS add_ai_model_column;
 DELIMITER $$
-CREATE PROCEDURE add_ai_model_column(IN column_name VARCHAR(64), IN ddl TEXT)
+CREATE PROCEDURE add_ai_model_column(IN p_column_name VARCHAR(64), IN ddl TEXT)
 BEGIN
     IF NOT EXISTS (
         SELECT 1 FROM information_schema.COLUMNS
-        WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'ai_model' AND COLUMN_NAME = column_name
+        WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'ai_model' AND COLUMN_NAME = p_column_name
     ) THEN
         SET @ddl_sql = ddl;
         PREPARE stmt FROM @ddl_sql;

@@ -263,28 +263,30 @@ CREATE TABLE `ai_keyword_mapping`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `ai_model`;
 CREATE TABLE `ai_model`  (
-  `id` bigint(0) NOT NULL AUTO_INCREMENT COMMENT '主键',
-  `model_name` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '模型名称，如deepseek‑v3',
-  `model_code` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '模型调用编码',
-  `api_base` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT 'API地址',
-  `api_key` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '密钥',
-  `temperature` decimal(3, 2) NULL DEFAULT 0.70 COMMENT '温度',
-  `max_tokens` int(0) NULL DEFAULT 2048 COMMENT '最大输出token',
-  `enable` tinyint(1) NULL DEFAULT 1 COMMENT '是否启用 0禁用 1启用',
-  `sort` int(0) NULL DEFAULT 0 COMMENT '排序',
-  `remark` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '备注',
-  `creator_id` bigint(0) NULL DEFAULT NULL COMMENT '创建人ID',
-  `creator_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '创建人',
-  `updater_id` bigint(0) NULL DEFAULT NULL COMMENT '更新人ID',
-  `updater_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '更新人',
-  `create_time` datetime(0) NULL DEFAULT CURRENT_TIMESTAMP(0) COMMENT '创建时间',
-  `update_time` datetime(0) NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0) COMMENT '更新时间',
-  `deleted` tinyint(1) NULL DEFAULT 0 COMMENT '逻辑删除 0未删 1已删',
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `platform_code` varchar(32) NOT NULL DEFAULT 'bailian' COMMENT '平台编码：bailian/openai/zhipu 等',
+  `platform_name` varchar(64) NOT NULL DEFAULT '阿里云百炼' COMMENT '平台展示名称',
+  `model_name` varchar(128) NOT NULL COMMENT '模型展示名称',
+  `model_code` varchar(128) NOT NULL COMMENT '模型编码',
+  `model_type` varchar(32) NOT NULL DEFAULT 'chat' COMMENT '类型：chat/multimodal/pdf/embedding/streaming/asr',
+  `base_url` varchar(512) DEFAULT '' COMMENT '接口地址',
+  `api_key` varchar(512) DEFAULT '' COMMENT '接口密钥（如由环境变量注入可不填）',
+  `temperature` decimal(3,2) DEFAULT 0.70 COMMENT '温度',
+  `max_tokens` int DEFAULT 2048 COMMENT '最大输出 token',
+  `quota_total` bigint NOT NULL DEFAULT 0 COMMENT '周期额度，0 表示未配置',
+  `usage_unit` varchar(16) NOT NULL DEFAULT 'tokens' COMMENT '额度单位：tokens/times',
+  `expire_time` datetime NULL COMMENT '到期时间',
+  `is_current` tinyint NOT NULL DEFAULT 0 COMMENT '当前使用：0-否 1-是',
+  `status` tinyint NOT NULL DEFAULT 1 COMMENT '状态：0-停用 1-启用',
+  `remark` varchar(500) DEFAULT '' COMMENT '备注',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` tinyint NOT NULL DEFAULT 0 COMMENT '逻辑删除：0-否 1-是',
   PRIMARY KEY (`id`) USING BTREE,
-  UNIQUE INDEX `uk_model_code`(`model_code`) USING BTREE,
-  INDEX `idx_enable`(`enable`) USING BTREE,
-  INDEX `idx_deleted`(`deleted`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '大模型配置表' ROW_FORMAT = Dynamic;
+  UNIQUE KEY `uk_ai_model_platform_type` (`platform_code`, `model_code`, `model_type`),
+  KEY `idx_ai_model_type_current` (`model_type`, `is_current`),
+  KEY `idx_ai_model_status` (`status`)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = 'AI 大模型接入与额度配置表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of ai_model
