@@ -44,6 +44,9 @@ public class ChatClientConfig {
     @Resource
     private KnowledgeQueryTool knowledgeQueryTool;
 
+    @Resource
+    private ProfanityGuardrail profanityGuardrail;
+
     // 新增：检索增强器，把 file_name 元数据注入给模型
     @Bean
     public RetrievalAugmentor retrievalAugmentor() {
@@ -64,7 +67,7 @@ public class ChatClientConfig {
         return AiServices.builder(ChatClient.class)
                 .streamingChatModel(streamingChatModel)
                 .chatMemoryProvider(id -> MessageWindowChatMemory.withMaxMessages(10))
-                .inputGuardrails(new ProfanityGuardrail())   // 护栏
+                .inputGuardrails(profanityGuardrail)   // 护栏
                 .retrievalAugmentor(retrievalAugmentor())  // rag 增强
                 .tools(quotaQueryTool, fabricQueryTool, systemStatsTool, chatHistoryTool, knowledgeQueryTool)
                 .build();
