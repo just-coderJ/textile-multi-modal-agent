@@ -26,7 +26,6 @@ public class SystemStatsTool {
     @Resource
     private SysUserMapper userMapper;
 
-
     @Tool("查询系统运营概况：累计提问数、会话数、注册用户数。当出现’系统有多少人/多少提问‘等字眼时可以调用。只查询。")
     public String systemOverview() {
         try {

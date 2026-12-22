@@ -16,8 +16,6 @@ public class QuotaQueryTool {
     @Resource
     private QuotaService quotaService;
 
-//    @Resource
-//    private SecurityUtils securityUtils;   // 或 ModelCallContext，按你项目实际取用户的方式
 
 
     @Tool("查询当前登录用户今天还剩多少大模型 token 额度。"
