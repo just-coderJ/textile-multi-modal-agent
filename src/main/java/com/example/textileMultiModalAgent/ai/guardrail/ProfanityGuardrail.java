@@ -1,17 +1,12 @@
 package com.example.textileMultiModalAgent.ai.guardrail;
 
 import com.github.houbb.sensitive.word.bs.SensitiveWordBs;
-import com.github.houbb.sensitive.word.core.SensitiveWord;
-import com.github.houbb.sensitive.word.core.SensitiveWordHelper;
-import com.github.houbb.sensitive.word.exception.SensitiveWordException;
 import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.guardrail.*;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Component;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Set;
+import java.util.Optional;
 
 @Component
 public class ProfanityGuardrail implements InputGuardrail {
@@ -43,6 +38,17 @@ public class ProfanityGuardrail implements InputGuardrail {
             // 可以处理其他类型的内容，或者直接返回失败
             return this.failure("无法处理非文本内容或内容格式错误", e);
         }
+    }
+
+
+    public Optional<String> hit(String rawText) {
+        if (rawText == null || rawText.isBlank()) {
+            return Optional.empty();
+        }
+
+        return sensitiveWordBs.contains(rawText)
+                ? Optional.ofNullable(sensitiveWordBs.findFirst(rawText))
+                : Optional.empty();
     }
 }
 
