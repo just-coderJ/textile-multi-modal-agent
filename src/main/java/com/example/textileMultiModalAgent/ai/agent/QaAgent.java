@@ -2,7 +2,9 @@ package com.example.textileMultiModalAgent.ai.agent;
 
 import com.example.textileMultiModalAgent.ai.client.MultimodalClient;
 import com.example.textileMultiModalAgent.ai.client.ChatClient;
+import com.example.textileMultiModalAgent.ai.guardrail.ProfanityGuardrail;
 import com.example.textileMultiModalAgent.common.security.ModelCallContext;
+import dev.langchain4j.guardrail.InputGuardrailException;
 import jakarta.annotation.Resource;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
@@ -37,7 +39,7 @@ public class QaAgent extends BizAgent {
         return Flux.defer(() -> {
             ModelCallContext.set((long) memoryId, userId);
             return chatClient.chatStream(memoryId, message);
-        }).doFinally(signal -> ModelCallContext.clear());
+        }).onErrorResume(InputGuardrailException.class, e -> Flux.just(ProfanityGuardrail.POLITE_TIP)).doFinally(signal -> ModelCallContext.clear());
     }
 
     /** 多模态流式问答：图片 dataUri + 文档附件（PDF 自动切 qwen3.8 系列） */

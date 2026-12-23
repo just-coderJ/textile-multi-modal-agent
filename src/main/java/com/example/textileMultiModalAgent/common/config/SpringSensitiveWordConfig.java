@@ -4,6 +4,7 @@ import com.example.textileMultiModalAgent.common.core.MyWordAllow;
 import com.example.textileMultiModalAgent.common.core.MyWordDeny;
 import com.github.houbb.sensitive.word.bs.SensitiveWordBs;
 import com.github.houbb.sensitive.word.support.allow.WordAllows;
+import com.github.houbb.sensitive.word.support.deny.WordDenys;
 import jakarta.annotation.Resource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -21,7 +22,8 @@ public class SpringSensitiveWordConfig {
     public SensitiveWordBs sensitiveWordBs() {
         SensitiveWordBs sensitiveWordBs = SensitiveWordBs.newInstance();
         sensitiveWordBs.wordAllow(WordAllows.chains(WordAllows.defaults(), myWordAllow))
-                .wordDeny(myWordDeny);
+                .wordDeny(WordDenys.chains(WordDenys.defaults(), myWordDeny))
+                .init(); // 初始化 wordFormat 和词库 DFA
         return sensitiveWordBs;
     }
 }

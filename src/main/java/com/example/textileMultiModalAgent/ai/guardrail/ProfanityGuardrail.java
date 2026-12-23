@@ -19,6 +19,8 @@ public class ProfanityGuardrail implements InputGuardrail {
     @Resource
     private SensitiveWordBs sensitiveWordBs;
 
+    public static final String POLITE_TIP = "请文明沟通哦，有问题我继续帮你解决。";
+
 
     @Override
     public InputGuardrailResult validate(UserMessage userMessage) {
@@ -29,10 +31,10 @@ public class ProfanityGuardrail implements InputGuardrail {
                 return this.success();
             }
 
-            // SensitiveWordHelper 敏感词检验: 静态方法直接调用
+            // SensitiveWordHelper 敏感词检验，避免调LLM，service层直接返回POLITE_TIP
             if(sensitiveWordBs.contains(text)) {
                 String hit = sensitiveWordBs.findFirst(text);
-                return this.failure("检测到不文明用语" + hit);
+                return this.failure("检测到不文明用语: " + hit);
             }
 
             return this.success();
