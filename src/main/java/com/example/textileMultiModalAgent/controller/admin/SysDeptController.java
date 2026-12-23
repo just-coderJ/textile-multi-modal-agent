@@ -52,7 +52,7 @@ public class SysDeptController {
      */
     @RequiresPermissions("system:dept:query")
     @GetMapping("/{deptId}")
-    public Result getInfo(@PathVariable Long deptId) {
+    public Result getInfo(@PathVariable("deptId") Long deptId) {
         return Result.success(sysDeptService.getById(deptId));
     }
 
@@ -116,7 +116,7 @@ public class SysDeptController {
      */
     @RequiresPermissions("system:dept:remove")
     @DeleteMapping("/{deptId}")
-    public Result remove(@PathVariable Long deptId) {
+    public Result remove(@PathVariable("deptId") Long deptId) {
         if (sysDeptService.hasChildByDeptId(deptId)) {
             return Result.error("存在下级部门,不允许删除");
         }

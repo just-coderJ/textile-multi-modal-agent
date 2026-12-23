@@ -38,7 +38,7 @@ public class AiChatSessionController {
 
     @Operation(summary = "根据用户 ID 获取会话")
     @GetMapping("/user/{userId}")
-    public List<AiChatSession> getSessionsByUserId(@PathVariable Long userId) {
+    public List<AiChatSession> getSessionsByUserId(@PathVariable("userId") Long userId) {
         return aiChatSessionService.lambdaQuery()
                 .eq(AiChatSession::getUser_id, userId)
                 .orderByDesc(AiChatSession::getId)
@@ -47,7 +47,7 @@ public class AiChatSessionController {
 
     @Operation(summary = "根据 ID 获取会话")
     @GetMapping("/{id}")
-    public AiChatSession getSessionById(@PathVariable Long id) {
+    public AiChatSession getSessionById(@PathVariable("id") Long id) {
         return aiChatSessionService.getById(id);
     }
 
@@ -66,7 +66,7 @@ public class AiChatSessionController {
 
     @Operation(summary = "删除会话")
     @DeleteMapping("/{id}")
-    public boolean deleteSession(@PathVariable Long id) {
+    public boolean deleteSession(@PathVariable("id") Long id) {
         return aiChatSessionService.removeById(id);
     }
 }

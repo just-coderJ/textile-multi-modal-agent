@@ -163,7 +163,7 @@ public class AiModelController {
     @Operation(summary = "模型配置详情")
     @RequiresPermissions("agent:model:query")
     @GetMapping("/{id}")
-    public Result getInfo(@PathVariable Long id) {
+    public Result getInfo(@PathVariable("id") Long id) {
         return Result.success(aiModelService.getById(id));
     }
 
@@ -226,7 +226,7 @@ public class AiModelController {
     @Operation(summary = "启用或停用模型")
     @RequiresPermissions("agent:model:edit")
     @PutMapping("/{id}/status")
-    public Result updateStatus(@PathVariable Long id, @RequestParam Integer status) {
+    public Result updateStatus(@PathVariable("id") Long id, @RequestParam Integer status) {
         if (status == null || (status != 0 && status != 1)) {
             return Result.error("状态只能为 0 或 1");
         }
@@ -249,7 +249,7 @@ public class AiModelController {
     @RequiresPermissions("agent:model:edit")
     @PutMapping("/{id}/activate")
     @Transactional(rollbackFor = Exception.class)
-    public Result activate(@PathVariable Long id) {
+    public Result activate(@PathVariable("id") Long id) {
         AiModel model = aiModelService.getById(id);
         if (model == null) {
             return Result.error("模型不存在");
@@ -269,7 +269,7 @@ public class AiModelController {
     @Operation(summary = "删除模型配置")
     @RequiresPermissions("agent:model:remove")
     @DeleteMapping("/{id}")
-    public Result remove(@PathVariable Long id) {
+    public Result remove(@PathVariable("id") Long id) {
         return aiModelService.removeById(id) ? Result.success() : Result.error();
     }
 

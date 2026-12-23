@@ -41,7 +41,7 @@ public class AiPromptTemplateController {
 
     @Operation(summary = "根据 ID 获取模板")
     @GetMapping("/{id}")
-    public AiPromptTemplate getTemplateById(@PathVariable Long id) {
+    public AiPromptTemplate getTemplateById(@PathVariable("id") Long id) {
         return aiPromptTemplateService.getById(id);
     }
 
@@ -53,7 +53,7 @@ public class AiPromptTemplateController {
 
     @Operation(summary = "删除模板")
     @DeleteMapping("/{id}")
-    public boolean deleteTemplate(@PathVariable Long id) {
+    public boolean deleteTemplate(@PathVariable("id") Long id) {
         return aiPromptTemplateService.removeById(id);
     }
 }

@@ -65,7 +65,7 @@ public class AiKeywordMappingController {
     @Operation(summary = "关键词映射详情")
     @RequiresPermissions("agent:keyword:query")
     @GetMapping("/{id}")
-    public Result getInfo(@PathVariable Long id) {
+    public Result getInfo(@PathVariable("id") Long id) {
         return Result.success(aiKeywordMappingService.getById(id));
     }
 
@@ -111,7 +111,7 @@ public class AiKeywordMappingController {
     @Operation(summary = "删除关键词映射")
     @RequiresPermissions("agent:keyword:remove")
     @DeleteMapping("/{id}")
-    public Result remove(@PathVariable Long id) {
+    public Result remove(@PathVariable("id") Long id) {
         return aiKeywordMappingService.removeById(id) ? Result.success() : Result.error();
     }
 }

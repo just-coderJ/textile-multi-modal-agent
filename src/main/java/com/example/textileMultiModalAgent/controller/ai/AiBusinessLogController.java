@@ -63,7 +63,7 @@ public class AiBusinessLogController {
     @Operation(summary = "业务日志详情")
     @RequiresPermissions("agent:log:query")
     @GetMapping("/{id}")
-    public Result getInfo(@PathVariable Long id) {
+    public Result getInfo(@PathVariable("id") Long id) {
         return Result.success(aiBusinessLogService.getById(id));
     }
 
@@ -99,7 +99,7 @@ public class AiBusinessLogController {
     @Operation(summary = "删除业务日志")
     @RequiresPermissions("agent:log:remove")
     @DeleteMapping("/{id}")
-    public Result remove(@PathVariable Long id) {
+    public Result remove(@PathVariable("id") Long id) {
         return aiBusinessLogService.removeById(id) ? Result.success() : Result.error();
     }
 }

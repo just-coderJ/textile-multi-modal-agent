@@ -53,7 +53,7 @@ public class SysMenuController {
      */
     @RequiresPermissions("system:role:query")
     @GetMapping("/roleMenuTreeselect/{roleId}")
-    public Result roleMenuTreeselect(@PathVariable Long roleId) {
+    public Result roleMenuTreeselect(@PathVariable("roleId") Long roleId) {
         List<SysMenu> menus = sysMenuService.selectMenuList(new MenuQuery());
         return Result.success()
                 .put("menus", sysMenuService.buildMenuTreeSelect(menus))
@@ -65,7 +65,7 @@ public class SysMenuController {
      */
     @RequiresPermissions("system:menu:query")
     @GetMapping("/{menuId}")
-    public Result getInfo(@PathVariable Long menuId) {
+    public Result getInfo(@PathVariable("menuId") Long menuId) {
         return Result.success(sysMenuService.getById(menuId));
     }
 
@@ -110,7 +110,7 @@ public class SysMenuController {
      */
     @RequiresPermissions("system:menu:remove")
     @DeleteMapping("/{menuId}")
-    public Result remove(@PathVariable Long menuId) {
+    public Result remove(@PathVariable("menuId") Long menuId) {
         if (sysMenuService.hasChildByMenuId(menuId)) {
             return Result.error("存在子菜单,不允许删除");
         }

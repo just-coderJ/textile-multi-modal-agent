@@ -40,7 +40,7 @@ public class SysRoleController {
      */
     @RequiresPermissions("system:role:query")
     @GetMapping("/{roleId}")
-    public Result getInfo(@PathVariable Long roleId) {
+    public Result getInfo(@PathVariable("roleId") Long roleId) {
         return Result.success(sysRoleService.getById(roleId));
     }
 }
