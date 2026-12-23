@@ -10,6 +10,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.time.Duration;
+
 @Configuration
 @Slf4j
 public class McpConfig {
@@ -28,22 +30,26 @@ public class McpConfig {
             // MCP 传输， 这里有两种传输方式（SSE和Stdio， 前者就是http连接）
             McpTransport transport = new HttpMcpTransport.Builder()
                     .sseUrl("http://appbuilder.baidu.com/v2/ai_search/mcp/sse?api_key=" + apiKey)
-                    .logRequests(true) // 打印请求
-                    .logResponses(true) // 打印响应
+                    .timeout(Duration.ofSeconds(60))
+                    .logRequests(false)
+                    .logResponses(false)
                     .build();
 
             // MCP 客户端
             McpClient mcpClient = new DefaultMcpClient.Builder()
                     .key(apiKey)
                     .transport(transport)
+                    .toolExecutionTimeout(Duration.ofSeconds(60))
+                    .initializationTimeout(Duration.ofSeconds(30))
                     .build();
 
             // MCP 工具提供者
-            McpToolProvider toolProvider = McpToolProvider.builder()
-                    .mcpClients(mcpClient)
-                    .build();
 
-            return toolProvider;
+            return McpToolProvider.builder()
+                    .mcpClients(mcpClient)
+                    .filterToolNames("ai_search")   // 只暴露搜索工具
+                    .failIfOneServerFails(false)
+                    .build();
 
         } catch (Exception e) {
             log.error("Failed to create MCP tool provider: {}", e.getMessage(), e);
