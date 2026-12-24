@@ -45,3 +45,12 @@ minio:
   bucket-name: cw-ai
   # 外部访问地址，用于生成预览签名链接
   external-endpoint: http://127.0.0.1:9000
+
+#  pgvector
+pgvector:
+  host: ${PGVECTOR_HOST}
+  port: ${PGVECTOR_PORT}
+  database: ${PGVECTOR_DB}
+  user: ${PGVECTOR_USER}
+  password: ${PGVECTOR_PASSWORD}
+  table: textile_embeddings
