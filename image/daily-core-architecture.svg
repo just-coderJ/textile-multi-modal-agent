@@ -1,0 +1,365 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1120" width="1400" height="1120" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EA580C"/>
+    </marker>
+    <style>
+      .title { font-size: 23px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 12px; fill: #64748B; }
+      .layerCode { font-size: 16px; font-weight: 700; fill: #FFFFFF; }
+      .layerName { font-size: 12px; fill: #E2E8F0; }
+      .cardTitle { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+      .cardDesc { font-size: 11px; fill: #475569; }
+      .badgeText { font-size: 10px; font-weight: 700; }
+      .tag { font-size: 11px; font-weight: 700; fill: #9A3412; }
+      .foot { font-size: 11px; fill: #64748B; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="1120" fill="#F8FAFC"/>
+
+  <!-- 标题 -->
+  <text x="30" y="42" class="title">纺织企业智能助手 · 核心结构图</text>
+  <text x="30" y="64" class="subtitle">对齐达利国际 AI 全栈工程师 JD 8 项 · 基线：textile-multi-modal-agent（2026-12-25） · 路线：LangChain4j 不迁移</text>
+
+  <!-- 图例 -->
+  <g transform="translate(930,22)">
+    <rect x="0" y="0" width="130" height="24" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="12" y="16" class="badgeText" fill="#1D4ED8">实线 = 已有能力</text>
+    <rect x="142" y="0" width="130" height="24" rx="6" fill="#FFF7ED" stroke="#F97316" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <text x="154" y="16" class="badgeText" fill="#C2410C">虚线 = 本设计待补</text>
+    <rect x="284" y="0" width="145" height="24" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2"/>
+    <text x="296" y="16" class="badgeText" fill="#6D28D9">紫色 = 数据基础设施</text>
+  </g>
+
+  <!-- 左侧纵向数据流主线 -->
+  <line x1="80" y1="120" x2="80" y2="930" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)" opacity="0.75"/>
+
+  <!-- ================= L1 接入层 ================= -->
+  <rect x="30" y="120" width="100" height="88" rx="8" fill="#0F172A"/>
+  <text x="80" y="156" text-anchor="middle" class="layerCode">L1</text>
+  <text x="80" y="178" text-anchor="middle" class="layerName">接入层</text>
+
+  <g>
+    <rect x="145" y="120" width="295" height="88" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="159" y="146" class="cardTitle">Vue3 对话工作台</text>
+    <text x="159" y="167" class="cardDesc">流式问答 · 引用溯源 · 知识库上传</text>
+    <text x="159" y="188" class="cardDesc">独立仓库 textile-multi-modal-agent-ui</text>
+    <rect x="376" y="130" width="54" height="20" rx="5" fill="#DBEAFE"/>
+    <text x="403" y="144" text-anchor="middle" class="badgeText" fill="#1D4ED8">已有</text>
+  </g>
+  <g>
+    <rect x="455" y="120" width="295" height="88" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="469" y="146" class="cardTitle">Vue3 运营控制台</text>
+    <text x="469" y="167" class="cardDesc">权限/角色/部门 · 模型路由 · 模板</text>
+    <text x="469" y="188" class="cardDesc">调用日志与统计 Dashboard</text>
+    <rect x="686" y="130" width="54" height="20" rx="5" fill="#DBEAFE"/>
+    <text x="713" y="144" text-anchor="middle" class="badgeText" fill="#1D4ED8">已有</text>
+  </g>
+  <g>
+    <rect x="765" y="120" width="295" height="88" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="779" y="146" class="cardTitle">SSE 流式 / 语音 ASR</text>
+    <text x="779" y="167" class="cardDesc">EventSource 分片推送 · 异常友好降级</text>
+    <text x="779" y="188" class="cardDesc">paraformer-realtime-v2 语音转写</text>
+    <rect x="996" y="130" width="54" height="20" rx="5" fill="#DBEAFE"/>
+    <text x="1023" y="144" text-anchor="middle" class="badgeText" fill="#1D4ED8">已有</text>
+  </g>
+  <g>
+    <rect x="1075" y="120" width="295" height="88" rx="8" fill="#FFF7ED" stroke="#F97316" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="1089" y="146" class="cardTitle">Workflow 步骤时间线</text>
+    <text x="1089" y="167" class="cardDesc">SSE event: step 实时展示编排进度</text>
+    <text x="1089" y="188" class="cardDesc">新增页面 ProcessQuality / WorkflowRun</text>
+    <rect x="1306" y="130" width="54" height="20" rx="5" fill="#FFEDD5"/>
+    <text x="1333" y="144" text-anchor="middle" class="badgeText" fill="#C2410C">待补</text>
+  </g>
+
+  <!-- ================= L2 网关层 ================= -->
+  <rect x="30" y="228" width="100" height="92" rx="8" fill="#1E293B"/>
+  <text x="80" y="266" text-anchor="middle" class="layerCode">L2</text>
+  <text x="80" y="288" text-anchor="middle" class="layerName">网关治理层</text>
+
+  <g>
+    <rect x="145" y="228" width="295" height="92" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="159" y="254" class="cardTitle">JWT 鉴权 + RBAC</text>
+    <text x="159" y="275" class="cardDesc">JwtAuthInterceptor · PermissionAspect</text>
+    <text x="159" y="296" class="cardDesc">@RequiresPermissions · 部门/菜单权限</text>
+    <rect x="376" y="238" width="54" height="20" rx="5" fill="#DBEAFE"/>
+    <text x="403" y="252" text-anchor="middle" class="badgeText" fill="#1D4ED8">已有</text>
+  </g>
+  <g>
+    <rect x="455" y="228" width="295" height="92" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="469" y="254" class="cardTitle">统一契约与参数校验</text>
+    <text x="469" y="275" class="cardDesc">Result 信封 · Bean Validation</text>
+    <text x="469" y="296" class="cardDesc">GlobalExceptionHandler 全局异常</text>
+    <rect x="686" y="238" width="54" height="20" rx="5" fill="#DBEAFE"/>
+    <text x="713" y="252" text-anchor="middle" class="badgeText" fill="#1D4ED8">已有</text>
+  </g>
+  <g>
+    <rect x="765" y="228" width="295" height="92" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="779" y="254" class="cardTitle">配额与调用日志</text>
+    <text x="779" y="275" class="cardDesc">QuotaService 日预算 · ApiCallLogInterceptor</text>
+    <text x="779" y="296" class="cardDesc">补 traceId 全链路透传与告警阈值</text>
+    <rect x="996" y="238" width="54" height="20" rx="5" fill="#FFEDD5"/>
+    <text x="1023" y="252" text-anchor="middle" class="badgeText" fill="#C2410C">半完成</text>
+  </g>
+  <g>
+    <rect x="1075" y="228" width="295" height="92" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="1089" y="254" class="cardTitle">输入护栏与降级开关</text>
+    <text x="1089" y="275" class="cardDesc">sensitive-word · ProfanityGuardrail</text>
+    <text x="1089" y="296" class="cardDesc">需扩面至全部 5 条 Agent 入口 + 防注入</text>
+    <rect x="1306" y="238" width="54" height="20" rx="5" fill="#FFEDD5"/>
+    <text x="1333" y="252" text-anchor="middle" class="badgeText" fill="#C2410C">半完成</text>
+  </g>
+
+  <!-- ================= L3 编排层（核心新增） ================= -->
+  <rect x="30" y="340" width="100" height="138" rx="8" fill="#C2410C"/>
+  <text x="80" y="398" text-anchor="middle" class="layerCode">L3</text>
+  <text x="80" y="420" text-anchor="middle" class="layerName">编排层</text>
+  <text x="80" y="438" text-anchor="middle" class="layerName">核心缺口</text>
+
+  <rect x="140" y="340" width="1235" height="138" rx="10" fill="#FFF7ED" fill-opacity="0.55" stroke="#EA580C" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="158" y="360" class="tag">核心新增：统一意图路由 + 多步 Workflow + 多 Agent 协作（当前仅各模块写死固定流程）</text>
+
+  <!-- 编排流程卡片 -->
+  <g>
+    <rect x="155" y="378" width="195" height="82" rx="8" fill="#FFFFFF" stroke="#F97316" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <text x="169" y="402" class="cardTitle">统一对话入口</text>
+    <text x="169" y="422" class="cardDesc">POST /api/ai/chat</text>
+    <text x="169" y="442" class="cardDesc">会话/附件/流式上下文</text>
+  </g>
+  <line x1="350" y1="419" x2="370" y2="419" stroke="#EA580C" stroke-width="1.8" marker-end="url(#arrowOrange)"/>
+  <g>
+    <rect x="372" y="378" width="215" height="82" rx="8" fill="#FFFFFF" stroke="#F97316" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <text x="386" y="402" class="cardTitle">IntentRouter 意图路由</text>
+    <text x="386" y="422" class="cardDesc">LLM 分类 + 槽位抽取</text>
+    <text x="386" y="442" class="cardDesc">置信度阈值 + 关键词兜底</text>
+  </g>
+  <line x1="587" y1="419" x2="607" y2="419" stroke="#EA580C" stroke-width="1.8" marker-end="url(#arrowOrange)"/>
+  <g>
+    <rect x="609" y="378" width="230" height="82" rx="8" fill="#FFFFFF" stroke="#F97316" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <text x="623" y="402" class="cardTitle">WorkflowEngine DAG</text>
+    <text x="623" y="422" class="cardDesc">解析→抽取→计算→查询→建议</text>
+    <text x="623" y="442" class="cardDesc">步骤轨迹 StepTrace 落库</text>
+  </g>
+  <line x1="839" y1="419" x2="859" y2="419" stroke="#EA580C" stroke-width="1.8" marker-end="url(#arrowOrange)"/>
+  <g>
+    <rect x="861" y="378" width="215" height="82" rx="8" fill="#FFFFFF" stroke="#F97316" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <text x="875" y="402" class="cardTitle">SupervisorAgent 汇总</text>
+    <text x="875" y="422" class="cardDesc">结构化输出汇总 + 引用列表</text>
+    <text x="875" y="442" class="cardDesc">短期记忆 + MySQL 会话落库</text>
+  </g>
+  <line x1="1076" y1="419" x2="1096" y2="419" stroke="#EA580C" stroke-width="1.8" marker-end="url(#arrowOrange)"/>
+  <g>
+    <rect x="1098" y="378" width="262" height="82" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="1112" y="402" class="cardTitle">业务 Agent 群</text>
+    <text x="1112" y="422" class="cardDesc">Qa / Quotation / Compliance</text>
+    <text x="1112" y="442" class="cardDesc">Fabric / Competitor（已有 5 个）</text>
+    <rect x="1306" y="386" width="44" height="20" rx="5" fill="#DBEAFE"/>
+    <text x="1328" y="400" text-anchor="middle" class="badgeText" fill="#1D4ED8">已有</text>
+  </g>
+
+  <!-- ================= L4 能力层 ================= -->
+  <rect x="30" y="498" width="100" height="186" rx="8" fill="#0F766E"/>
+  <text x="80" y="584" text-anchor="middle" class="layerCode">L4</text>
+  <text x="80" y="606" text-anchor="middle" class="layerName">AI 能力层</text>
+
+  <!-- Row 1 -->
+  <g>
+    <rect x="145" y="498" width="295" height="85" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="159" y="522" class="cardTitle">RAG 基础链路</text>
+    <text x="159" y="542" class="cardDesc">切片 1000/200 → Embedding → PGVector</text>
+    <text x="159" y="562" class="cardDesc">RetrievalAugmentor 注入 file_name</text>
+    <rect x="376" y="507" width="54" height="20" rx="5" fill="#DBEAFE"/>
+    <text x="403" y="521" text-anchor="middle" class="badgeText" fill="#1D4ED8">已有</text>
+  </g>
+  <g>
+    <rect x="455" y="498" width="295" height="85" rx="8" fill="#FFF7ED" stroke="#F97316" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="469" y="522" class="cardTitle">RAG 进阶</text>
+    <text x="469" y="542" class="cardDesc">Rerank Top20→Top5 · 块级引用溯源</text>
+    <text x="469" y="562" class="cardDesc">dept_id 部门权限过滤 · 混合检索</text>
+    <rect x="686" y="507" width="54" height="20" rx="5" fill="#FFEDD5"/>
+    <text x="713" y="521" text-anchor="middle" class="badgeText" fill="#C2410C">待补</text>
+  </g>
+  <g>
+    <rect x="765" y="498" width="295" height="85" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="779" y="522" class="cardTitle">Prompt 模板库</text>
+    <text x="779" y="542" class="cardDesc">PromptLoader + 7 套版本化 txt 模板</text>
+    <text x="779" y="562" class="cardDesc">DB 模板管理 · 修复 Competitor key</text>
+    <rect x="996" y="507" width="54" height="20" rx="5" fill="#DBEAFE"/>
+    <text x="1023" y="521" text-anchor="middle" class="badgeText" fill="#1D4ED8">已有</text>
+  </g>
+  <g>
+    <rect x="1075" y="498" width="295" height="85" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="1089" y="522" class="cardTitle">Function Calling</text>
+    <text x="1089" y="542" class="cardDesc">5 个 @Tool + ToolLogAspect AOP 审计</text>
+    <text x="1089" y="562" class="cardDesc">待补生产工具：损耗/台账/返修/产量</text>
+    <rect x="1306" y="507" width="54" height="20" rx="5" fill="#FFEDD5"/>
+    <text x="1333" y="521" text-anchor="middle" class="badgeText" fill="#C2410C">半完成</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g>
+    <rect x="145" y="598" width="295" height="85" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="159" y="622" class="cardTitle">多模态基础解析</text>
+    <text x="159" y="642" class="cardDesc">PDFBox / POI / txt / md 文档解析</text>
+    <text x="159" y="662" class="cardDesc">DashScope 视觉质检 + 图片/PDF 理解</text>
+    <rect x="376" y="607" width="54" height="20" rx="5" fill="#DBEAFE"/>
+    <text x="403" y="621" text-anchor="middle" class="badgeText" fill="#1D4ED8">已有</text>
+  </g>
+  <g>
+    <rect x="455" y="598" width="295" height="85" rx="8" fill="#FFF7ED" stroke="#F97316" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="469" y="622" class="cardTitle">MinerU / OCR 工艺单</text>
+    <text x="469" y="642" class="cardDesc">PDF/图片 → Markdown + 表格结构化</text>
+    <text x="469" y="662" class="cardDesc">表格保结构切片入向量库 · OCR 兜底</text>
+    <rect x="686" y="607" width="54" height="20" rx="5" fill="#FFEDD5"/>
+    <text x="713" y="621" text-anchor="middle" class="badgeText" fill="#C2410C">待补</text>
+  </g>
+  <g>
+    <rect x="765" y="598" width="295" height="85" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="779" y="622" class="cardTitle">MCP 客户端</text>
+    <text x="779" y="642" class="cardDesc">HttpMcpTransport(SSE) 百度 ai_search</text>
+    <text x="779" y="662" class="cardDesc">McpToolProvider + 无 key 自动降级</text>
+    <rect x="996" y="607" width="54" height="20" rx="5" fill="#DBEAFE"/>
+    <text x="1023" y="621" text-anchor="middle" class="badgeText" fill="#1D4ED8">已有</text>
+  </g>
+  <g>
+    <rect x="1075" y="598" width="295" height="85" rx="8" fill="#FFF7ED" stroke="#F97316" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="1089" y="622" class="cardTitle">自建 MCP Server / Skills</text>
+    <text x="1089" y="642" class="cardDesc">FastMCP：损耗/台账/返修/产量/检索</text>
+    <text x="1089" y="662" class="cardDesc">SSE + Stdio · 注册/发现/调用文档</text>
+    <rect x="1306" y="607" width="54" height="20" rx="5" fill="#FFEDD5"/>
+    <text x="1333" y="621" text-anchor="middle" class="badgeText" fill="#C2410C">加分</text>
+  </g>
+
+  <!-- ================= L5 集成层 ================= -->
+  <rect x="30" y="704" width="100" height="108" rx="8" fill="#4338CA"/>
+  <text x="80" y="752" text-anchor="middle" class="layerCode">L5</text>
+  <text x="80" y="774" text-anchor="middle" class="layerName">企业集成层</text>
+
+  <g>
+    <rect x="145" y="704" width="295" height="108" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="159" y="730" class="cardTitle">ERP 布号成本主数据</text>
+    <text x="159" y="751" class="cardDesc">ErpController · ai_fabric_item</text>
+    <text x="159" y="772" class="cardDesc">成本五项确定性拆分，模型只写文案</text>
+    <text x="159" y="793" class="cardDesc">报价金额零篡改</text>
+    <rect x="376" y="713" width="54" height="20" rx="5" fill="#DBEAFE"/>
+    <text x="403" y="727" text-anchor="middle" class="badgeText" fill="#1D4ED8">已有</text>
+  </g>
+  <g>
+    <rect x="455" y="704" width="295" height="108" rx="8" fill="#FFF7ED" stroke="#F97316" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="469" y="730" class="cardTitle">模拟 ERP 扩展</text>
+    <text x="469" y="751" class="cardDesc">坯布台账 / 返修记录 REST 接口</text>
+    <text x="469" y="772" class="cardDesc">内部 token 鉴权 + 种子数据</text>
+    <text x="469" y="793" class="cardDesc">与知识库规则融合推理</text>
+    <rect x="686" y="713" width="54" height="20" rx="5" fill="#FFEDD5"/>
+    <text x="713" y="727" text-anchor="middle" class="badgeText" fill="#C2410C">待补</text>
+  </g>
+  <g>
+    <rect x="765" y="704" width="295" height="108" rx="8" fill="#FFF7ED" stroke="#F97316" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="779" y="730" class="cardTitle">模拟 MES 对接</text>
+    <text x="779" y="751" class="cardDesc">车间产量 / 工序进度 / 机台状态</text>
+    <text x="779" y="772" class="cardDesc">EnterpriseSystemAdapter 适配器</text>
+    <text x="779" y="793" class="cardDesc">超时 3s · 熔断 30s · 故障注入</text>
+    <rect x="996" y="713" width="54" height="20" rx="5" fill="#FFEDD5"/>
+    <text x="1023" y="727" text-anchor="middle" class="badgeText" fill="#C2410C">待补</text>
+  </g>
+  <g>
+    <rect x="1075" y="704" width="295" height="108" rx="8" fill="#FFF7ED" stroke="#F97316" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="1089" y="730" class="cardTitle">Python FastAPI 服务</text>
+    <text x="1089" y="751" class="cardDesc">/evaluate 评测 · /parse MinerU 适配</text>
+    <text x="1089" y="772" class="cardDesc">/mcp 自建 Server · /workflow/demo</text>
+    <text x="1089" y="793" class="cardDesc">LangGraph 最小 demo 覆盖 JD</text>
+    <rect x="1306" y="713" width="54" height="20" rx="5" fill="#FFEDD5"/>
+    <text x="1333" y="727" text-anchor="middle" class="badgeText" fill="#C2410C">待补</text>
+  </g>
+
+  <!-- ================= L6 基础设施层 ================= -->
+  <rect x="30" y="832" width="100" height="96" rx="8" fill="#6D28D9"/>
+  <text x="80" y="874" text-anchor="middle" class="layerCode">L6</text>
+  <text x="80" y="896" text-anchor="middle" class="layerName">基础设施层</text>
+
+  <g>
+    <rect x="145" y="832" width="235" height="96" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2"/>
+    <text x="159" y="857" class="cardTitle">MySQL 8</text>
+    <text x="159" y="878" class="cardDesc">业务/权限/会话/日志</text>
+    <text x="159" y="899" class="cardDesc">MyBatis-Plus 3.5.17</text>
+    <rect x="326" y="841" width="44" height="20" rx="5" fill="#EDE9FE"/>
+    <text x="348" y="855" text-anchor="middle" class="badgeText" fill="#6D28D9">已有</text>
+  </g>
+  <g>
+    <rect x="392" y="832" width="235" height="96" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2"/>
+    <text x="406" y="857" class="cardTitle">PostgreSQL + pgvector</text>
+    <text x="406" y="878" class="cardDesc">textile_embeddings · vector(1024)</text>
+    <text x="406" y="899" class="cardDesc">补 HNSW 索引与 metadata 过滤</text>
+    <rect x="573" y="841" width="44" height="20" rx="5" fill="#EDE9FE"/>
+    <text x="595" y="855" text-anchor="middle" class="badgeText" fill="#6D28D9">已有</text>
+  </g>
+  <g>
+    <rect x="639" y="832" width="235" height="96" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2"/>
+    <text x="653" y="857" class="cardTitle">MinIO</text>
+    <text x="653" y="878" class="cardDesc">知识库文档 / 图片对象存储</text>
+    <text x="653" y="899" class="cardDesc">chunk_ids 回写支撑精确删除</text>
+    <rect x="820" y="841" width="44" height="20" rx="5" fill="#EDE9FE"/>
+    <text x="842" y="855" text-anchor="middle" class="badgeText" fill="#6D28D9">已有</text>
+  </g>
+  <g>
+    <rect x="886" y="832" width="235" height="96" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2"/>
+    <text x="900" y="857" class="cardTitle">DashScope 模型池</text>
+    <text x="900" y="878" class="cardDesc">qwen-max · omni · embedding · ASR</text>
+    <text x="900" y="899" class="cardDesc">DynamicChatModel 动态路由</text>
+    <rect x="1067" y="841" width="44" height="20" rx="5" fill="#EDE9FE"/>
+    <text x="1089" y="855" text-anchor="middle" class="badgeText" fill="#6D28D9">已有</text>
+  </g>
+  <g>
+    <rect x="1133" y="832" width="237" height="96" rx="8" fill="#FFF7ED" stroke="#F97316" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="1147" y="857" class="cardTitle">Redis</text>
+    <text x="1147" y="878" class="cardDesc">Workflow 中间状态 / 断点续跑</text>
+    <text x="1147" y="899" class="cardDesc">分布式限流与缓存</text>
+    <rect x="1314" y="841" width="44" height="20" rx="5" fill="#FFEDD5"/>
+    <text x="1336" y="855" text-anchor="middle" class="badgeText" fill="#C2410C">待补</text>
+  </g>
+
+  <!-- ================= 横向治理带 ================= -->
+  <rect x="30" y="948" width="100" height="106" rx="8" fill="#334155"/>
+  <text x="80" y="995" text-anchor="middle" class="layerCode">横向</text>
+  <text x="80" y="1017" text-anchor="middle" class="layerName">治理与交付</text>
+  <rect x="140" y="948" width="1235" height="106" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.4"/>
+
+  <g>
+    <rect x="155" y="960" width="230" height="82" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+    <text x="168" y="983" class="cardTitle">可观测三件套</text>
+    <text x="168" y="1003" class="cardDesc">ApiCallLogInterceptor</text>
+    <text x="168" y="1022" class="cardDesc">ChatModelListener · ToolLogAspect</text>
+  </g>
+  <g>
+    <rect x="399" y="960" width="230" height="82" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+    <text x="412" y="983" class="cardTitle">配额与降级</text>
+    <text x="412" y="1003" class="cardDesc">QuotaService 日预算</text>
+    <text x="412" y="1022" class="cardDesc">规则/模板/演示数据兜底</text>
+  </g>
+  <g>
+    <rect x="643" y="960" width="230" height="82" rx="7" fill="#FFF7ED" stroke="#F97316" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <text x="656" y="983" class="cardTitle">L4 评测与回归</text>
+    <text x="656" y="1003" class="cardDesc">20~30 条黄金用例集</text>
+    <text x="656" y="1022" class="cardDesc">意图/召回/忠实度/工具正确率</text>
+  </g>
+  <g>
+    <rect x="887" y="960" width="230" height="82" rx="7" fill="#FFF7ED" stroke="#F97316" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <text x="900" y="983" class="cardTitle">Docker Compose</text>
+    <text x="900" y="1003" class="cardDesc">编排 MySQL/PG/MinIO/Redis</text>
+    <text x="900" y="1022" class="cardDesc">后端 + 前端 + Python 服务</text>
+  </g>
+  <g>
+    <rect x="1131" y="960" width="230" height="82" rx="7" fill="#FFF7ED" stroke="#F97316" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <text x="1144" y="983" class="cardTitle">CI / CD 与告警</text>
+    <text x="1144" y="1003" class="cardDesc">修 deploy.yml 与 deploy.sh</text>
+    <text x="1144" y="1022" class="cardDesc">跑真实测试 · 失败率/P95 告警</text>
+  </g>
+
+  <!-- 脚注 -->
+  <text x="30" y="1082" class="foot">核心设计原则：确定性边界（金额/损耗/规则由代码算，模型只做理解与表达） · 一切工具可审计 · 降级显式化并写日志 · 回答必带块级引用溯源</text>
+  <text x="30" y="1102" class="foot">配套详细设计：dali-project-design.md（功能 ↔ 技术点映射总表、模块契约、数据表与接口、10 周实施路线）</text>
+</svg>

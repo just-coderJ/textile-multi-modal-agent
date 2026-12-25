@@ -25,8 +25,7 @@
 - **企业级治理**：JWT 鉴权 + 角色/菜单/部门权限、动态模型路由、`sensitive-word` 输入护栏、调用耗时与 token 统计、Dashboard 聚合、MinIO 对象存储、MySQL + PGVector 持久化。
 - **职责边界清晰**：Controller 不碰模型、Service 不写 prompt，Agent 是无状态 `@Component` 单例，易测试、易换模型。
 
-> 📌 占位：企业业务闭环图（`docs/images/business-loop.png`）
-
+![daily-core-architecture.svg](image%2Fdaily-core-architecture.svg)
 ---
 
 ## 二、技术栈
@@ -36,7 +35,6 @@
 **AI 编排与模型**：LangChain4j
 
 **知识库与检索**：PostgreSQL + PDFBox
-
 
 **安全与可观测**：sensitive-word
 
