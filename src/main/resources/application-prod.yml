@@ -53,4 +53,5 @@ pgvector:
   database: ${PGVECTOR_DB}
   user: ${PGVECTOR_USER}
   password: ${PGVECTOR_PASSWORD}
-  table: textile_embeddings
+  table: ${PGVECTOR_TABLE}
+  dimension: ${PGVECTOR_DIMENSION}
