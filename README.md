@@ -1,229 +1,113 @@
-# 纺织外贸多智能体运营工作台（后端）
+# 纺织智能体 · Textile AI Agent
 
-面向 **B2B 牛仔面料外贸**场景的多智能体运营工作台后端，基于 **Spring Boot 3 + LangChain4j + 通义千问（DashScope）** 构建。围绕综合问答、智能报价、竞品调研、合同合规校验、面料疵点识别、后台管理六大业务能力，结合 RAG 检索、MCP 联网工具、多模态视觉与语音识别，为外贸业务员提供从询盘到报价、单证、质检的一站式 AI 辅助。
+> **企业级 AI 全栈项目 · 面向 B2B 牛仔面料外贸业务的智能体工作台（后端）**
 
-> 前端仓库：[`textile-multi-modal-agent-ui`](../textile-multi-modal-agent-ui)（Vue 3 + Vite）。
+把大模型接进真实的纺织外贸业务链路：从询盘问答、布号报价、合同合规校验、面料疵点识别，到知识库检索溯源与运营后台治理，提供一套**带业务语义、带权限、带可观测、可降级**的企业级 Agent 后端。
 
----
-
-## ✨ 核心业务功能
-
-| 业务模块      | 说明 | 入口接口 | AI 能力                                  |
-|-----------| --- | -- |----------------------------------------|
-| 💬 综合问答   | 文字 / 图片 / 文档多模态对话，SSE 流式输出，多轮记忆与会话历史 | `GET·POST /api/ai/chat` | LangChain4j AiServices + DashScope 多模态 |
-| 💰 智能报价   | 基于 ERP 布号成本，一键生成中英文报价邮件（金额零篡改） | `GET /api/erp/fabric/list`、`POST /api/quote/email` | 大模型只写文案，数字确定性计算                        |
-| 🔍 竞品调研   | 按面料关键词聚合各平台竞品报价，输出对比表与报价建议 | `GET /api/research/fabric` | MCP 联网搜索（可选）+ 模型知识                     |
-| 📋 合同合规校验 | 解析 txt/md/pdf 合同，逐条审查 10 类必备条款与高风险表述 | `POST /api/compliance/check` | Generator + Reflection 双轮审查            |
-| 🧵 面料疵点识别 | 视觉模型两段式检测布面疵点，输出位置/类型/严重程度 | `POST /api/fabric/defect/detect` | DashScope 多模态视觉                        |
-| 📚 后台管理   | 用户角色权限、动态菜单、模型配置、调用统计、行业文档落 MinIO 向量化管理| `/api/admin/**`、`/api/knowledge/**` | RAG 向量检索 + 系统权限管控                              |
-| 🎙️ 语音识别  | 综合问答语音输入，服务端 ASR（16k WAV → 文本） | `POST /api/ai/asr` | 百炼 paraformer                          |
-
-**贯穿所有模块的三条设计原则**：
-
-1. **确定性的事交给代码，创造性的事交给模型**——取数、算价、评分重算、正则风险由代码保证；措辞、审查意见、行情分析、图像理解交给模型。
-2. **每一层都能降级**——模型 / MCP / 视觉任一环失败，都有下一级兜底（本地模板、规则引擎、演示数据），前端永远拿得到可渲染结果。
-3. **模型 I/O 只在 Agent 层**——Controller 不碰模型，Service 不写 prompt，Agent 不碰 DB / Servlet，职责清晰、易测试、易换模型。
+> 前端仓库：[`textile-multi-modal-agent-ui`](../textile-multi-modal-agent-ui)（Vue 3 + Vite）
+>
+> <!-- 占位：在线体验地址 / 演示视频 / 企业级业务闭环图，录屏与部署后替换 -->
+> 📌 待补：`[在线体验]` · `[3 分钟演示视频]` · `[企业级业务闭环图]`
 
 ---
 
-## 🧱 技术栈
+## 一、项目概况
 
-| 分类 | 技术 | 版本 |
-| --- | --- | --- |
-| 语言 / 框架 | Java + Spring Boot | 21 / 3.5.3 |
-| AI 编排 | LangChain4j（core） | 1.7.1 |
-| 模型接入 | langchain4j-community-dashscope-spring-boot-starter | 1.7.1-beta14 |
-| 流式 / 工具 | langchain4j-reactor、langchain4j-mcp | — |
-| 持久层 | MyBatis-Plus（spring-boot3-starter）+ MySQL | 3.5.17 |
-| 对象存储 | MinIO | 8.5.7 |
-| 鉴权 | JWT（jjwt）+ BCrypt（spring-security-crypto） | 0.12.6 |
-| 文档解析 | Apache PDFBox | 3.0.3 |
-| 接口文档 | springdoc-openapi（Swagger UI） | 1.6.14 |
-| 工具库 | Hutool、Lombok、jsoup | — |
-| 前端 | Vue 3 + Vue Router + Vite + axios + marked | 独立仓库 |
+**这不是一个「调通大模型 API」的 Demo，而是一个把 AI 能力嵌入纺织制造业与外贸业务的企业级项目。**
 
-**大模型**：通义千问系列——文本 `qwen-max`、多模态 `qwen3-omni-flash`（PDF 理解自动切 `qwen3.8-flash`）、向量 `qwen3.7-text-embedding`（1024 维）、语音 `paraformer-realtime-v2`。
+项目围绕 **B2B 牛仔面料外贸** 的真实工作流设计：业务人员拿到客户询盘后，需要查布号成本、核合同条款、看布面质检结果、比对竞品行情、翻阅内部技术文档，最后发出报价邮件。过去这些动作分散在 ERP、Excel、单证与老师傅的经验里；本项目把它们收敛到一个智能体工作台，让模型负责理解与表达，让代码负责取数、算价与风控。
+
+**「企业级」体现在工程侧，而不是口号里：**
+
+- **业务闭环而非单点能力**：8 个业务模块共用一套账号、权限、模型、日志与知识库底座，不是一个孤立的聊天框。
+- **确定性优先**：ERP 布号取数、报价金额、合规条款命中、质检门禁全部由代码确定性完成，模型只负责生成与解释，金额与规则零篡改。
+- **分层兜底**：模型、MCP 联网搜索、视觉识别任一环异常，都有规则引擎、本地模板或演示数据兜底，前端永远拿得到可渲染结果。
+- **企业级治理**：JWT 鉴权 + 角色/菜单/部门权限、动态模型路由、`sensitive-word` 输入护栏、调用耗时与 token 统计、Dashboard 聚合、MinIO 对象存储、MySQL + PGVector 持久化。
+- **职责边界清晰**：Controller 不碰模型、Service 不写 prompt，Agent 是无状态 `@Component` 单例，易测试、易换模型。
+
+> 📌 占位：企业业务闭环图（`docs/images/business-loop.png`）
 
 ---
 
-## 🏗️ 系统架构
+## 二、技术栈
 
-采用清晰的**三层职责契约**，业务模块统一遵循：
+**基础工程**：Java 21 + Spring Boot + MyBatis-Plus + MySQL + MinIO + BCrypt + Springdoc + Hutool + Lombok + jsoup
 
-```
-HTTP 请求
-   │
-   ▼
-Controller  ── HTTP 参数解析、multipart 处理、统一返回体 Result 信封
-   │
-   ▼
-Service     ── 应用编排：输入解析、落库、normalize、降级兜底、summary 重算
-   │
-   ▼
-Agent       ── 模型 I/O：持有 prompt 常量、调用大模型、解析输出 JSON（无状态 @Component 单例）
-   │
-   ▼
-LangChain4j AiServices / DashScope SDK  ── 记忆 · 护栏 · RAG · 工具 · MCP · 多模态
-```
+**AI 编排与模型**：LangChain4j
 
-- **Agent 层**（`ai/agent`）：抽象基类 `BizAgent`（注入 `myQwenChatModel`，提供 `chat` / `chatJson`）+ 五个业务 Agent：`QaAgent`（问答门面）、`QuotationAgent`（报价文案）、`CompetitorAgent`（竞品调研 + MCP）、`ComplianceAgent`（合规双轮）、`FabricAgent`（视觉两段式）。
-- **RAG**：`RagConfig` 把 `EmbeddingStore<TextSegment>` 提为单例 `@Bean`，`ContentRetriever` 与 `KnowledgeBaseService` 共用同一实例；`InMemoryEmbeddingStore` 重启即空，由 `@PostConstruct` 遍历启用文档重建向量。
-- **鉴权**：`JwtAuthInterceptor` 保护常规接口；`/ai/**` 走 `OptionalAuthInterceptor`（有 token 记名、无 token 放行），SSE 场景经 `?token=` 传递登录态（`EventSource` 无法设请求头）。
+**知识库与检索**：PostgreSQL + PDFBox
+
+
+**安全与可观测**：sensitive-word
 
 ---
 
-## 📁 目录结构
+## 三、核心业务
 
-```
-textile-multi-modal-agent/
-├── src/main/java/com/example/aicodehelper/
-│   ├── ai/
-│   │   ├── agent/          # 业务 Agent：BizAgent 基类 + Qa/Quotation/Competitor/Compliance/Fabric
-│   │   ├── app/            # AiServices 装配工厂、高阶多模态封装
-│   │   ├── model/          # QwenChatModelConfig 模型 Bean
-│   │   ├── rag/            # RagConfig：EmbeddingStore / ContentRetriever
-│   │   ├── mcp/            # McpConfig：百度 ai_search 联网搜索（可选）
-│   │   ├── guardrail/      # ProfanityGuardrail 输入护栏
-│   │   ├── tools/          # MathTools 自定义工具
-│   │   └── listener/       # ChatModelListener 请求/响应日志与用量统计
-│   ├── controller/
-│   │   ├── ai/             # 业务接口：问答/报价/竞品/合规/面料/知识库/ASR/后台统计
-│   │   ├── admin/          # 认证、菜单、角色、部门
-│   │   └── file/           # 文件上传下载
-│   ├── service/
-│   │   ├── ai/             # 业务编排 Service
-│   │   ├── admin/          # 登录、权限、配额、调用统计
-│   │   ├── file/           # MinIO 存储
-│   │   └── impl/           # MyBatis-Plus ServiceImpl
-│   ├── domain/             # 实体（snake_case + @TableField）、DTO、VO
-│   ├── mapper/             # MyBatis-Plus Mapper
-│   ├── common/             # Result 信封、AiJson、SecurityUtils、拦截器、异常处理
-│   └── config/             # WebMvcConfig、CORS 等
-├── src/main/resources/
-│   ├── application.yml           # 主配置（端口 8881、context-path /api、profile）
-│   ├── application-prod.yml      # 生产配置（全部走环境变量占位符）
-│   ├── application-local.yml     # 本地配置（含密钥，已 .gitignore，不入库）
-│   ├── system-prompt.txt         # 综合问答人设 System Prompt
-│   └── mapper/ · generator/mapper/
-├── db/
-│   ├── create_table.sql          # 建表脚本
-│   └── init_data.sql             # 初始化数据
-├── pom.xml
-└── settings.xml                  # Maven 阿里云镜像
-```
+### 💬 综合问答与知识库 RAG
+
+面向纺织工艺单、行业报告、内部制度文档的多模态问答。文档上传后进入 MinIO → 解析切片 → 向量化写入 PGVector，`chunk_ids` 回写 MySQL 支撑停用/删除/重索引；提问时检索 TopK 切片并注入 Prompt，回答强制带 `【参考来源】` 文档名，SSE 流式输出、多轮记忆与会话历史落库。
+
+![综合问答界面截图](docs/note/img.png)
+
+> 🎬 演示动图占位：`docs/demo/chat-rag.gif`（上传文档 → 向量化 → 带引用溯源问答）
+
+### 💰 智能报价
+
+从 ERP 布号成本表确定性取数并计算报价，模型只负责把已算好的金额组织成中英文报价邮件。**金额由代码算，文案由模型写**，避免大模型算错价带来的商务风险。
+
+> 🎬 演示动图占位：`docs/demo/quotation.gif`（选布号 → 生成报价邮件）
+
+### 📋 合同合规校验
+
+支持 txt / md / pdf / doc / docx 合同解析，按 10 类必备条款与高风险表述做 **Generator + Reflection 双轮审查**，再叠加规则引擎基线，输出逐条审查意见，兼顾召回率与稳定性。
+
+> 🎬 演示动图占位：`docs/demo/compliance.gif`（上传合同 → 逐条风险报告）
+
+### 🧵 面料疵点识别
+
+视觉模型两段式检测：先做「是否面料实物」门禁，避免闲图误检；再按纺织四分制查布面疵点并输出结构化结果，供质检与返修流程使用。
+
+> 🎬 演示动图占位：`docs/demo/fabric-defect.gif`（上传布面图 → 门禁 + 疵点结果）
+
+### 🔍 竞品调研
+
+按面料关键词聚合各平台竞品报价，输出对比表与报价建议。优先经百度 `ai_search` MCP 联网取数，失败或缺失密钥时降级到模型知识与演示数据，保证链路不断。
+
+> 🎬 演示动图占位：`docs/demo/research.gif`（关键词 → 竞品行情对比表）
+
+### 🎙️ 语音输入与后台治理
+
+语音经 `paraformer-realtime-v2` 转写后接入综合问答；后台提供登录、用户/角色/部门/菜单权限、会话与消息管理、动态模型启停、提示词模板、关键词映射、调用日志与统计看板，支撑企业级日常运营。
 
 ---
 
-## 🚀 快速开始
+## 四、系统架构
 
-### 环境要求
+项目不是单点能力的堆叠，而是围绕 **对话入口、业务编排、Agent 执行、知识底座、工具扩展与工程护栏** 协同工作的完整体系。
 
-- JDK 21
-- Maven 3.8+
-- MySQL 8.x
-- MinIO（对象存储）
-- 通义千问（DashScope）API Key
-
-### 1. 准备数据库
-
-```bash
-# 创建数据库并执行建表与初始化脚本
-mysql -u root -p -e "CREATE DATABASE \`cw-ai\` DEFAULT CHARACTER SET utf8mb4;"
-mysql -u root -p cw-ai < db/create_table.sql
-mysql -u root -p cw-ai < db/init_data.sql
-
-# Existing databases: add model management columns and seed rows
-mysql -u root -p cw-ai < db/model_management.sql
-```
-
-> ⚠️ 若使用了知识库 / 面料等业务，请确认 `rag_document`、`ai_fabric_item` 等表已建（存量库需执行 `create_table.sql` 中对应的 `ALTER` 语句补列），否则相关接口会因 `BadSqlGrammar` 报 500。
-
-### 2. 配置环境变量
-
-生产 profile（默认 `active: prod`）全部通过环境变量注入，**不含任何硬编码密钥**：
-
-| 环境变量 | 必填 | 说明 | 默认值 |
-| --- | --- | --- | --- |
-| `LANGCHAIN4J_API_KEY` | ✅ | 通义千问 DashScope API Key | — |
-| `minio_endpoint` | ✅ | MinIO 服务地址 | — |
-| `minio_user` | ✅ | MinIO Access Key | — |
-| `minio_password` | ✅ | MinIO Secret Key | — |
-| `MYSQL_HOST` / `MYSQL_PORT` / `MYSQL_DATABASE` | ❌ | MySQL 连接 | `localhost` / `3306` / `cw-ai` |
-| `MYSQL_USERNAME` / `MYSQL_PASSWORD` | ❌ | MySQL 账号 | `root` / `123456` |
-| `BAIDUZP_API_KEY` | ❌ | 百度智能云 Key（竞品调研联网 MCP，缺失时自动降级离线） | 空 |
-| `TOKEN_SECRET` | ❌ | JWT 签名密钥 | 内置默认值（生产请务必覆盖） |
-
-也可以本地开发时用 `application-local.yml`（已被 `.gitignore` 忽略，不会提交），把 `application.yml` 的 `spring.profiles.active` 改为 `local`。
-
-### 3. 启动后端
-
-```bash
-mvn -s settings.xml spring-boot:run
-# 或打包运行
-mvn -s settings.xml clean package -DskipTests
-java -jar target/textile-multi-modal-agent-0.0.1-SNAPSHOT.jar
-```
-
-服务启动后：
-- 接口根路径：`http://localhost:8881/api`
-- 各接口在 Controller 上以 springdoc `@Tag` / `@Operation` 注解描述；如需在线调试可自行装配与 Spring Boot 3 匹配的 `springdoc-openapi-starter-webmvc-ui`。
-
-### 4. 启动前端
-
-前端为独立仓库 [`textile-multi-modal-agent-ui`](../textile-multi-modal-agent-ui)：
-
-```bash
-cd ../textile-multi-modal-agent-ui
-npm install
-npm run dev        # 开发（Vite 已代理 /api → http://localhost:8881）
-npm run build      # 生产构建
-```
+> 📌 占位：后续替换为分层视觉架构图 `docs/images/architecture.png`（风格参考分层卡片图 + 智能体技术架构全景图）
 
 ---
 
-## 🔌 API 一览
+## 五、快速开始
 
-> 所有接口统一前缀 `/api`（`server.servlet.context-path`），统一返回体 `Result`（`{ code, msg, data }`）。
-
-### 业务接口
-
-| 方法 | 路径 | 说明 | 鉴权 |
-| --- | --- | --- | --- |
-| `GET` | `/api/ai/chat` | 纯文本流式问答（SSE，`?token=` 传登录态） | 可选 |
-| `POST` | `/api/ai/chat` | 多模态问答（multipart：`memoryId/message/images/files`，SSE） | 可选 |
-| `POST` | `/api/ai/asr` | 语音转文字（16k 单声道 WAV） | 可选 |
-| `GET` | `/api/erp/fabric/list` | ERP 布号成本列表（确定性取数） | JWT |
-| `POST` | `/api/quote/email` | 生成报价邮件 | JWT |
-| `GET` | `/api/research/fabric` | 面料竞品行情调研 | JWT |
-| `POST` | `/api/compliance/check` | 合同条款合规校验（文件或文本） | JWT |
-| `POST` | `/api/fabric/defect/detect` | 面料疵点检测（图片） | JWT |
-| `POST` | `/api/knowledge/upload` | 上传知识库文档并向量化 | JWT |
-| `GET` | `/api/knowledge/list` | 知识库文档列表 | JWT |
-| `PUT` | `/api/knowledge/{id}/enabled` | 启用 / 停用文档 | JWT |
-| `POST` | `/api/knowledge/{id}/reindex` | 重新向量化 | JWT |
-| `DELETE` | `/api/knowledge/{id}` | 删除文档（逻辑删 + 移除向量 + 删 MinIO） | JWT |
-
-### 认证与系统
-
-| 方法 | 路径 | 说明 |
-| --- | --- | --- |
-| `POST` | `/api/login` | 登录，返回 JWT |
-| `POST` | `/api/logout` | 退出（无状态，客户端删令牌） |
-| `GET` | `/api/getInfo` | 当前用户 + 角色 + 权限 |
-| `GET` | `/api/getRouters` | 动态路由菜单 |
-
-此外还有后台统计（`AdminStatsController`）、模型/关键词/提示词配置、业务日志、文件上传等管理接口。
+**环境要求**：JDK 21、Maven 3.8+、MySQL 8.x、PostgreSQL 14+、MinIO、DashScope API Key。
 
 ---
 
-## 🔒 安全说明
+## 六、写在最后
 
-- **密钥不入库**：含真实 API Key 的 `application-local.yml` 已列入 `.gitignore` 且未被 Git 跟踪；被跟踪的 `application-prod.yml` 全部使用 `${ENV_VAR}` 占位符。
-- **密码加密**：用户密码使用 BCrypt 存储。
-- **生产部署**：请务必通过环境变量注入密钥，并覆盖默认的 `TOKEN_SECRET`。
+做完之后最深的感受是：**真正把 AI 落进企业，难的从来不是调通模型，而是确定性的边界在哪、失败时怎么兜底、数据怎么治理、权限怎么收口。**
 
----
+[//]: # (项目还在持续打磨，向量检索策略、MCP 能力、多 Agent 编排和部署可观测性都还有很长的路要走。如果你也在做 **Java + AI 应用落地**，或者对 **纺织制造业的智能化** 感兴趣，欢迎：)
 
-## 📄 License
+[//]: # (- 点一个 ⭐ Star，让更多人看到这个方向的项目；)
 
-MIT
+[//]: # (- 提 Issue 聊聊你踩过的坑，或提交 PR 一起补功能；)
+
+[//]: # (- 交流企业级 Agent、RAG、MCP 与求职项目经验。)
+
+[//]: # (> 📌 占位：作者联系方式 / 博客 / 交流群)
+
+开源不易，感谢每一位读到这里的朋友。
