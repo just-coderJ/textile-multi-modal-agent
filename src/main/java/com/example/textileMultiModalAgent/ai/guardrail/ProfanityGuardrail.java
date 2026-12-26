@@ -26,11 +26,12 @@ public class ProfanityGuardrail implements InputGuardrail {
                 return this.success();
             }
 
-            // SensitiveWordHelper 敏感词检验，避免调LLM，service层直接返回POLITE_TIP
-            if(sensitiveWordBs.contains(text)) {
-                String hit = sensitiveWordBs.findFirst(text);
-                return this.failure("检测到不文明用语: " + hit);
-            }
+//            todo: 敏感词校验会误伤正常词语
+//            // SensitiveWordHelper 敏感词检验，避免调LLM，service层直接返回POLITE_TIP
+//            if(sensitiveWordBs.contains(text)) {
+//                String hit = sensitiveWordBs.findFirst(text);
+//                return this.failure("检测到不文明用语: " + hit);
+//            }
 
             return this.success();
         } catch (Exception e) {
