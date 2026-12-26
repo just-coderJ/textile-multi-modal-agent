@@ -16,7 +16,7 @@ langChain4j:
     dashscope:
       chat-model:
         # 文本生成用 qwen-max：deepseek-v4.1-flash-1214 走 DashScope 标准生成接口报 url error
-        model-name: qwen-max
+        model-name: qwen3.7-max
         api-key:  ${LANGCHAIN4J_API_KEY}
       multi-model:
         model-name: qwen3.8-omni-flash-realtime
@@ -30,7 +30,7 @@ langChain4j:
       streaming-chat-model:
         # 纯文本流式问答用 qwen-max：realtime 系列是实时语音 WebSocket 模型，
         # 走 SSE 文本生成接口会报 "url error, please check url"
-        model-name: qwen-max
+        model-name: qwen3.7-max
         api-key:  ${LANGCHAIN4J_API_KEY}
 mcp:
   baiduZP:
