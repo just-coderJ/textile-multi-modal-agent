@@ -10,7 +10,8 @@ spring:
       max-file-size: 20MB
       max-request-size: 120MB
 server:
-  port: 8881
+  # 注意：端口不能是tcp占用区间的，否则既无法杀进程也无法使用
+  port: 13888
   servlet:
     context-path: /api
 
